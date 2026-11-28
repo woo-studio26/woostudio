@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "cats": {
   "ind": {
    "name": "산단·반도체",
@@ -320,6 +320,16 @@
   }
  ],
  "news": [
+  {
+   "id": "n35",
+   "date": "2026-11-27",
+   "site": "godeok",
+   "cat": "hou",
+   "title": "DL이앤씨, LH 평택고덕 A-69·A-71BL 공공주택 1,995가구 2,164억 공사 계약",
+   "summary": "평택고덕국제화지구 A-69·A-71블록 통합형 민간참여 공공주택(통합공공임대·분양 1,995가구) 건설 계약 2,164억 원. 계약기간 11/26~2030년 9월 30일.",
+   "src": "뉴스투데이",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1vYWZKM21FOThIcW5EeFhma3RJTjVIekJNeWZmb1ZmZHhsd1VnUHRQaVRBQjFQYWhOYVhsZ0NBWTZ0ZV9Fczg2SVdZTHVudmc1VlIweTdZSUpkdkh2Nmc?oc=5"
+  },
   {
    "id": "n34",
    "date": "2026-11-26",
