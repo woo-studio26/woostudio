@@ -49,6 +49,7 @@ details pre{white-space:pre-wrap;font:12px/1.5 inherit;margin:6px 0 0;background
 .news{display:grid;gap:6px}.news a{color:var(--ink);text-decoration:none}.news a:hover{text-decoration:underline}
 .news .d{font-size:11px;color:var(--mut);margin-right:6px}
 h2{font-size:14px;margin:18px 0 8px}
+.tg.r{background:#fee2e2;color:#b91c1c}
 .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .tab{padding:7px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:600;cursor:pointer;font-size:13px}
 .tab.on{background:#0f172a;color:#fff;border-color:#0f172a}
@@ -175,6 +176,7 @@ function chip(lbl,on,fn){const e=document.createElement('span');e.className='chi
 function renderControls(){
   const me=document.getElementById('me');me.innerHTML='';
   me.append(chip('이수증 있음',ME.cert,()=>{ME.cert=!ME.cert;save()}),chip('반도체 경력 있음',ME.exp,()=>{ME.exp=!ME.exp;save()}),chip('숙소 필요',ME.lodge,()=>{ME.lodge=!ME.lodge;save()}));
+  if(TAB==='soffice')me.append(chip('안전 자격증 있음',ME.scert,()=>{ME.scert=!ME.scert;save()}));
   const ar=document.getElementById('areas');ar.innerHTML='';
   ['용인','평택','화성'].forEach(a=>ar.append(chip(a+' '+D.jobs.filter(j=>j.area===a&&j.status==='모집중').length,ST.areas.has(a),()=>{ST.areas.has(a)?ST.areas.delete(a):ST.areas.add(a);render()})));
   const op=document.getElementById('opts');op.innerHTML='';
@@ -209,11 +211,12 @@ function renderTabs(){
   else cn.style.display='none';
 }
 function renderSafety(){
-  document.getElementById('ctl').style.display=TAB==='soffice'?'none':'';
+  document.getElementById('ctl').style.display='';
   const part=TAB==='sfield'?'현장':'사무';
   let L=(S?S.items:[]).filter(x=>x.part===part&&ST.areas.has(x.area));
   if(ST.newOnly)L=L.filter(x=>days(x.first,today)<=2);
-  L.sort((a,b)=>(b.first||'').localeCompare(a.first||'')||(b.posted||'').localeCompare(a.posted||''));
+  if(part==='사무'){if(ST.onlyOk)L=L.filter(x=>!sscore(x).hard);L.sort((a,b)=>sscore(b).s-sscore(a).s||(b.posted||'').localeCompare(a.posted||''));}
+  else L.sort((a,b)=>(b.first||'').localeCompare(a.first||'')||(b.posted||'').localeCompare(a.posted||''));
   const ok=L.filter(x=>x.nocert).length;
   document.getElementById('stats').innerHTML=[['공고',L.length+'건',S?'사람인·잡코리아 · 갱신 '+S.updated:''],['새로 뜬 것 (3일)',L.filter(x=>days(x.first,today)<=2).length+'건',''],['신입·경력무관',ok+'건',part==='사무'?'자격증 전제인 경우 많음':'바로 지원 가능 쪽'],['지역','용인 '+L.filter(x=>x.area==='용인').length+' · 평택 '+L.filter(x=>x.area==='평택').length,'화성 '+L.filter(x=>x.area==='화성').length]].map(([l,v,s])=>`<div class="st"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
   let html='';
@@ -224,6 +227,28 @@ function renderSafety(){
   }
   html+=L.map(scard).join('')||'<div class="panel">조건에 맞는 공고 없음</div>';
   document.getElementById('list').innerHTML=html;
+}
+function srole(x){const t=x.title;
+  if(/보조|서류/.test(t))return '보조';
+  if(/총무|보안|시설|EHS|QHSE|시험검사/.test(t))return '겸직';
+  if(/담당|관리원|안전원|안전요원/.test(t))return '담당';
+  return '선임';}
+function sscore(x){
+  const role=srole(x), cert=ME.scert, cr=x.cert_req||'확인 필요', why=[];
+  let a; if(cert)a=35; else a={'무관':35,'우대':22,'확인 필요':12,'필수':0}[cr]??(role==='선임'?15:30);
+  why.push(['지원 가능',a,35,cert?'자격증 있음':'자격증 '+cr+(cr==='언급 없음'?' · '+role+' 직무':'')]);
+  const T=x.title+' '+x.sector+' '+x.company+' '+(x.loc||'');
+  const b=/하이닉스|삼성|FAB|팹|클러스터|반도체|P[2-5]\b|고덕|훅업/i.test(T)?20:/건설|현장|공장|데이터센터|토목|건축|시공|공사/.test(T)?10:4;
+  why.push(['반도체 현장',b,20,b===20?'반도체':b===10?'일반 건설':'물류·사옥']);
+  const c=x.career||'', m=c.match(/(\d+)년/);
+  const cc=/무관|신입/.test(c)?15:m?(+m[1]<=1?8:+m[1]<=3?3:0):5;
+  why.push(['경력 요구',cc,15,c||'미표기']);
+  const sal=x.salary||''; const mm=sal.match(/([\d,]+)\s*만/); const v=mm?+mm[1].replace(/,/g,''):0;
+  let d=(x.emp||x.type||'').includes('정규')?6:3; if(v)d+=(/연봉/.test(sal)?v>=4200:v>=350)?6:3; if(x.lodge||/숙소|기숙사/.test(x.title))d+=3; d=Math.min(15,d);
+  why.push(['처우',d,15,[(x.emp||x.type||'형태 미표기'),sal||'급여 비공개',(x.lodge?'숙소':'')].filter(Boolean).join(' · ')]);
+  let e={'선임':15,'담당':12,'보조':8,'겸직':4}[role]; if(cert&&role==='선임')e=15;
+  why.push(['경력 쌓임',e,15,role]);
+  return {s:why.reduce((p,w)=>p+w[1],0),why,role,hard:!cert&&cr==='필수'};
 }
 function scard(x){
   const nw=days(x.first,today)<=2, t=[];
@@ -236,6 +261,10 @@ function scard(x){
   if(x.deadline)t.push(`<span class="tg">${esc(x.deadline)}</span>`);
   if(x.dup>1)t.push(`<span class="tg">같은 업체 공고 ${x.dup}개</span>`);
   const c=x.src==='사람인'?'#2b5bf6':'#0a7cff';
+  const S2=x.part==='사무'?sscore(x):null;
+  if(S2){t.unshift(`<span class="tg ${x.cert_req==='필수'?'r':x.cert_req==='무관'?'g':x.cert_req==='우대'?'w':''}">자격증 ${x.cert_req||'확인 필요'}</span>`,`<span class="tg b">${S2.role}</span>`);
+    const sc=S2.s>=70?'#ea580c':S2.s>=50?'#64748b':'#cbd5e1';
+    return `<div class="scard" style="display:flex;gap:12px;${S2.hard?'opacity:.55':''}"><div style="min-width:50px;height:50px;border-radius:10px;background:${sc};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-size:19px">${S2.s}</b><small style="font-size:9px">점</small></div><div style="flex:1;min-width:0"><div class="t"><span class="src" style="background:${x.src==='사람인'?'#3b5bdb':'#00a5ff'}">${x.src}</span><a href="${x.url}" target="_blank">${esc(x.title)}</a>${S2.hard?' <span style="color:#dc2626;font-size:11px">지원 어려움</span>':''}</div><div class="meta">${esc(x.company)} · ${esc(x.loc)}${x.posted?' · 등록 '+x.posted.slice(5).replace('-','/'):''}</div><div class="tags">${t.join('')}</div><details style="font-size:11px;color:#64748b;margin-top:4px"><summary>점수 근거${x.cert_note?' · 공고 문구':''}</summary>${S2.why.map(w=>`${w[0]} <b>${w[1]}</b>/${w[2]} (${esc(w[3])})`).join(' · ')}${x.cert_note?`<div style="margin-top:3px">"…${esc(x.cert_note.slice(0,120))}…"</div>`:''}</details></div></div>`;}
   return `<div class="scard"><div class="t"><span class="src" style="background:${x.src==='사람인'?'#3b5bdb':'#00a5ff'}">${x.src}</span><a href="${x.url}" target="_blank">${esc(x.title)}</a></div><div class="meta">${esc(x.company)} · ${esc(x.loc)}${x.posted?' · 등록 '+x.posted.slice(5).replace('-','/'):''}${x.sector?' · '+esc(x.sector):''}</div><div class="tags">${t.join('')}</div></div>`;
 }
 function render(){
