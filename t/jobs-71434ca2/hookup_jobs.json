@@ -1003,6 +1003,22 @@
   },
   {
    "src": "일다오",
+   "id": "ild1021090",
+   "url": "https://ildao.com/recruit_detail?idx=1021090",
+   "title": "파주 LGD 직발 배관공사 인원모집",
+   "company": "김종민",
+   "region": "파주시",
+   "salary": "14.0만",
+   "note": "4대보험 · 출퇴근가능",
+   "lodge": false,
+   "ins": true,
+   "beginner": false,
+   "level": "",
+   "first": "2026-12-02",
+   "core": false
+  },
+  {
+   "src": "일다오",
    "id": "ild1020841",
    "url": "https://ildao.com/recruit_detail?idx=1020841",
    "title": "SK 하이닉스 용인 배관 훅업 업체 공무 구인합니다.",
@@ -1128,6 +1144,22 @@
    "level": "",
    "first": "2026-12-01",
    "core": false
+  },
+  {
+   "src": "일다오",
+   "id": "ild1020004",
+   "url": "https://ildao.com/recruit_detail?idx=1020004",
+   "title": "UT배관(케미컬) 조공구인합니다",
+   "company": "이원준",
+   "region": "용인",
+   "salary": "15.0만",
+   "note": "출퇴근가능 · 안전교육",
+   "lodge": false,
+   "ins": false,
+   "beginner": true,
+   "level": "",
+   "first": "2026-12-01",
+   "core": true
   },
   {
    "src": "일다오",
@@ -1387,22 +1419,6 @@
   },
   {
    "src": "일다오",
-   "id": "ild1013345",
-   "url": "https://ildao.com/recruit_detail?idx=1013345",
-   "title": "펵탱캠퍼스 2차훅업 배관 용접 안전담당자 모집",
-   "company": "김경주",
-   "region": "평택",
-   "salary": "14.5만",
-   "note": "숙식제공 · 4대보험 · 출퇴근가능 · 장기근무 · 안전교육 · 배치전검사",
-   "lodge": true,
-   "ins": true,
-   "beginner": false,
-   "level": "",
-   "first": "2026-11-25",
-   "core": true
-  },
-  {
-   "src": "일다오",
    "id": "ild1012217",
    "url": "https://ildao.com/recruit_detail?idx=1012217",
    "title": "청주 sk hynix M15 훅업",
@@ -1544,22 +1560,6 @@
    "level": "",
    "first": "2026-11-19",
    "core": true
-  },
-  {
-   "src": "일다오",
-   "id": "ild1006823",
-   "url": "https://ildao.com/recruit_detail?idx=1006823",
-   "title": "■삼성 기흥,화성 훅업(직발) 전기인원모집■",
-   "company": "차재철",
-   "region": "화성",
-   "salary": "15.5만",
-   "note": "4대보험 · 출퇴근가능 · 동반취업 · 장기근무 · 기타 · 안전장비지급 · 안전교육 · 하나로카드",
-   "lodge": false,
-   "ins": true,
-   "beginner": false,
-   "level": "",
-   "first": "2026-11-18",
-   "core": false
   }
  ]
 }
