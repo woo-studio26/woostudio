@@ -93,9 +93,10 @@ function calc(j){
   const kinds=ME.exp?['jo','jun','safe','etc']:['jo','safe','etc'];
   let r=best(j,kinds)||best(j,['jun','gi']);
   if(!r) return {gross:null,net:null,role:null};
-  const gross=r.w*j.gongsu+(j.ilbi||0)*26;
+  const monthly=r.w>=100; // 100만 이상이면 월급 공고
+  const gross=monthly?r.w:r.w*j.gongsu+(j.ilbi||0)*26;
   const net=j.flags.tax33?gross*0.967:gross*0.9;
-  return {gross,net,role:r};
+  return {gross,net,role:r,monthly};
 }
 const GENERIC=/^(삼성|삼성전자|삼성반도체|삼성반도체현장|SK|SK하이닉스|하이닉스|기타|현장|반도체|반도체현장|팀장|미기재)$/i;
 const MONEY_RED=/선입금|입금\s*후|교육비|소개비|소개료|수수료|보증금|가입비|장비\s*구입|장비비|숙소비\s*선|선불|등록비/;
@@ -277,7 +278,7 @@ function card({j,s,hard,c,T}){
   <div class="meta">${esc(j.client||'')} · ${esc(j.fab||'')} · 게시 ${j.posted.slice(5).replace('-','/')}${j.applied!=null?' · 신청 '+j.applied+'명':''}${hard?' · <b style="color:#b91c1c">지원 어려움</b>':''}</div>
   <div class="rates">${rates}</div><div class="tags">${tags.join('')}</div>
   <details><summary>원문 조건 · 신뢰 ${T.t} (${tlab(T.t)})</summary><ul class="why">${T.red.map(r=>`<li class="r">${esc(r)}</li>`).join('')}${T.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><pre>${body}</pre></details></div>
-  <div class="money"><div class="l">실수령 월 예상</div><div class="v">${won(c.net)}</div><div class="l">세전 ${won(c.gross)} · ${c.role?esc(c.role.role)+' '+c.role.w+'만':''} × ${j.gongsu}공수${j.ilbi?' + 일비×26':''}</div></div></div>`;
+  <div class="money"><div class="l">실수령 월 예상</div><div class="v">${won(c.net)}</div><div class="l">세전 ${won(c.gross)} · ${c.role?esc(c.role.role)+' '+c.role.w+'만':''}${c.monthly?' (월급)':' × '+j.gongsu+'공수'}${j.ilbi?' + 일비×26':''}</div></div></div>`;
 }
 document.getElementById('trade').onchange=e=>{ST.trade=e.target.value;render()};
 document.getElementById('sort').onchange=e=>{ST.sort=e.target.value;render()};
