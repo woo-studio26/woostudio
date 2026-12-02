@@ -53,6 +53,7 @@ h2{font-size:14px;margin:18px 0 8px}
 .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .tab{padding:7px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:600;cursor:pointer;font-size:13px}
 .tab.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.gh{margin:18px 0 8px;font-size:16px}.gh small{font-size:12px;color:var(--mut);font-weight:500;margin-left:6px}.exth{font-size:12px;color:var(--mut);margin:8px 0 4px;font-weight:600}.more{padding:9px;text-align:center;border:1px dashed var(--line);border-radius:10px;cursor:pointer;font-size:13px;color:#2563eb;margin:6px 0 4px;background:#fff}
 .tab small{font-weight:500;opacity:.7;margin-left:4px}
 .note{font-size:12px;line-height:1.7;background:#fffbeb;border-color:#fde68a}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
@@ -70,8 +71,8 @@ h2{font-size:14px;margin:18px 0 8px}
   <div class="panel" id="ctl">
     <div class="row"><span class="lb">내 조건</span><span id="me"></span></div>
     <div class="row"><span class="lb">지역</span><span id="areas"></span></div>
+    <div class="row" id="grprow"><span class="lb">공종</span><span id="grps"></span></div>
     <div class="row"><span class="lb">보기</span><span id="opts"></span>
-      <select id="trade"></select>
       <select id="sort"><option value="score">점수순</option><option value="new">최신순</option><option value="net">실수령순</option><option value="trust">신뢰순</option></select></div>
   </div>
   <div class="list" id="list"></div>
@@ -83,8 +84,12 @@ h2{font-size:14px;margin:18px 0 8px}
 const LS='jobfeed_me_v1';
 const ME=Object.assign({cert:false,exp:false,lodge:true},JSON.parse(localStorage.getItem(LS)||'{}'));
 const SAFE_RE=/안전|감시|유도|화재|화기|신호/;
-let TAB='work', S=null;
-const ST={areas:new Set(['용인','평택','화성']),onlyOpen:true,onlyOk:false,lodgeOnly:false,beginner:false,newOnly:false,trustOnly:false,trade:'',sort:'score'};
+let TAB='work', S=null, X=null;
+const GROUPS=[['훅업배관',/훅업|hook[- ]?up|2차 ?배관|PCW|가스 ?배관|케미컬/i],['전기',/전기|전공|배선|트레이|입선|포설|결선|계장/],['배관',/배관|설비|용접|제관|위생/],['칸막이·수장',/칸막이|수장|경량|판넬|패널|천장|SGP|목수/],['덕트·공조',/덕트|닥트|공조|에어컨|보온/],['비계·양중',/비계|양중|철골|리깅|크레인|장비|렉|물류/],['마감·실링',/방화|실링|코킹|방수|도장|뿜칠|에폭시|내화|철거/]];
+const GN=GROUPS.map(g=>g[0]).concat('기타');
+function grpOf(t){for(const [g,r] of GROUPS)if(r.test(t||''))return g;return '기타'}
+function jgrp(j){const g=grpOf(j.trade);return g==='기타'?grpOf(j.title):g}
+const ST={areas:new Set(['용인','평택','화성']),onlyOpen:true,onlyOk:false,lodgeOnly:false,beginner:false,newOnly:false,trustOnly:false,grp:'',sort:'score'};
 let D=null;
 const GROW_HI=/전기|배관|칸막이|방화|훅업|판넬|내장|수장|경량/, GROW_MID=/덕트|비계|철골|방수|도장|양중|철거|목수|설비/;
 const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -179,6 +184,9 @@ function renderControls(){
   if(TAB==='soffice')me.append(chip('안전 자격증 있음',ME.scert,()=>{ME.scert=!ME.scert;save()}));
   const ar=document.getElementById('areas');ar.innerHTML='';
   ['용인','평택','화성'].forEach(a=>ar.append(chip(a+' '+D.jobs.filter(j=>j.area===a&&j.status==='모집중').length,ST.areas.has(a),()=>{ST.areas.has(a)?ST.areas.delete(a):ST.areas.add(a);render()})));
+  const gr=document.getElementById('grps');gr.innerHTML='';document.getElementById('grprow').style.display=TAB==='work'?'':'none';
+  if(TAB==='work'){const cnt=g=>D.jobs.filter(j=>j.status==='모집중'&&!isSafeJob(j)&&ST.areas.has(j.area)&&(g===''||jgrp(j)===g)).length+extL().filter(x=>g===''||x.grp===g).length;
+    [''].concat(GN).forEach(g=>{const n=cnt(g);if(g&&!n)return;gr.append(chip((g||'전체')+' '+n,ST.grp===g,()=>{ST.grp=g;render();window.scrollTo(0,0)}))});}
   const op=document.getElementById('opts');op.innerHTML='';
   op.append(chip('NEW만',ST.newOnly,()=>{ST.newOnly=!ST.newOnly;render()}),chip('지원 가능만',ST.onlyOk,()=>{ST.onlyOk=!ST.onlyOk;render()}),chip('숙소 제공만',ST.lodgeOnly,()=>{ST.lodgeOnly=!ST.lodgeOnly;render()}),chip('초보 가능만',ST.beginner,()=>{ST.beginner=!ST.beginner;render()}),chip('신뢰 70↑만',ST.trustOnly,()=>{ST.trustOnly=!ST.trustOnly;render()}),chip('마감 포함',!ST.onlyOpen,()=>{ST.onlyOpen=!ST.onlyOpen;render()}));
 }
@@ -201,7 +209,7 @@ function renderStats(){
 }
 function isSafeJob(j){return (j.rates.length&&j.rates.every(r=>r.k==='safe'))||SAFE_RE.test(j.trade)}
 function renderTabs(){
-  const n1=D.jobs.filter(j=>j.status==='모집중'&&!isSafeJob(j)).length;
+  const n1=D.jobs.filter(j=>j.status==='모집중'&&!isSafeJob(j)).length+(X?X.items.length:0);
   const n2=D.jobs.filter(j=>j.status==='모집중'&&isSafeJob(j)).length+(S?S.items.filter(x=>x.part==='현장').length:0);
   const n3=S?S.items.filter(x=>x.part==='사무').length:0;
   document.getElementById('tabs').innerHTML=[['work','기능공 (전기·배관·칸막이…)',n1],['sfield','안전 · 현장직',n2],['soffice','안전 · 사무직',n3]].map(([k,l,n])=>`<span class="tab ${TAB===k?'on':''}" onclick="TAB='${k}';render()">${l}<small>${n}</small></span>`).join('');
@@ -272,14 +280,34 @@ function render(){
   if(TAB!=='work'){renderControls();renderSafety();return}
   document.getElementById('ctl').style.display='';
   renderControls();renderStats();
-  const ts=[...new Set(D.jobs.map(j=>j.trade).filter(Boolean))].sort();
-  const sel=document.getElementById('trade');sel.innerHTML='<option value="">공종 전체</option>'+ts.map(t=>`<option ${t===ST.trade?'selected':''}>${t}</option>`).join('');
   let L=D.jobs.map(j=>({j,...score(j)}));
-  L=L.filter(({j,hard,T})=>!isSafeJob(j)&&(!ST.trustOnly||T.t>=70)&&ST.areas.has(j.area)&&(!ST.onlyOpen||j.status==='모집중')&&(!ST.onlyOk||!hard)&&(!ST.lodgeOnly||j.lodging==='제공')&&(!ST.beginner||j.flags.beginner)&&(!ST.newOnly||days(j.first,today)<=2)&&(!ST.trade||j.trade===ST.trade));
+  L=L.filter(({j,hard,T})=>!isSafeJob(j)&&(!ST.trustOnly||T.t>=70)&&ST.areas.has(j.area)&&(!ST.onlyOpen||j.status==='모집중')&&(!ST.onlyOk||!hard)&&(!ST.lodgeOnly||j.lodging==='제공')&&(!ST.beginner||j.flags.beginner)&&(!ST.newOnly||days(j.first,today)<=2)&&(!ST.grp||jgrp(j)===ST.grp));
   const so=ST.sort;
   L.sort((a,b)=>so==='new'?(b.j.postedAt||'').localeCompare(a.j.postedAt||''):so==='net'?((b.c.net||0)-(a.c.net||0)):so==='trust'?(b.T.t-a.T.t||b.s-a.s):(b.s-a.s));
-  document.getElementById('list').innerHTML=L.length?L.map(card).join(''):'<div class="panel">조건에 맞는 공고 없음</div>';
+  const E=extL().filter(x=>!ST.grp||x.grp===ST.grp);
+  const gs=ST.grp?[ST.grp]:GN;let html='';
+  for(const g of gs){const a=L.filter(x=>jgrp(x.j)===g), b=E.filter(x=>x.grp===g);if(!a.length&&!b.length)continue;
+    const lim=ST.grp?1e9:4;
+    html+=`<h2 class="gh">${g} <small>키워크 ${a.length} · 사람인·잡코리아 ${b.length}</small></h2>`;
+    html+=a.slice(0,lim).map(card).join('');
+    if(b.length)html+=`<div class="exth">사람인 · 잡코리아 (월급·정규·인력업체)</div>`+b.slice(0,ST.grp?1e9:3).map(xcard).join('');
+    if(!ST.grp&&(a.length>lim||b.length>3))html+=`<div class="more" onclick="ST.grp='${g}';render();window.scrollTo(0,0)">${g} 전체 보기 (${a.length+b.length}건) →</div>`;}
+  document.getElementById('list').innerHTML=html||'<div class="panel">조건에 맞는 공고 없음</div>';
 }
+function extL(){if(!X)return [];let L=X.items.filter(x=>ST.areas.has(x.area)&&(!ST.newOnly||days(x.first,today)<=2)&&(!ST.lodgeOnly||x.lodge)&&(!ST.beginner||x.beginner));
+  return L.sort((a,b)=>(b.semi-a.semi)||(b.beginner-a.beginner)||(b.first||'').localeCompare(a.first||'')||(b.posted||'').localeCompare(a.posted||''))}
+function xcard(x){const t=[];
+  if(days(x.first,today)<=2)t.push('<span class="tg new">NEW</span>');
+  t.push(`<span class="tg b">${x.area}</span>`,`<span class="tg">${x.grp}</span>`);
+  if(x.semi)t.push('<span class="tg b">반도체 현장</span>');
+  if(x.career)t.push(`<span class="tg ${/무관|신입/.test(x.career)?'g':/\d년/.test(x.career)?'x':''}">${esc(x.career.slice(0,20))}</span>`);
+  if(x.salary)t.push(`<span class="tg w">${esc(x.salary)}</span>`);
+  if(x.lodge)t.push('<span class="tg g">숙소</span>');
+  if(x.nation)t.push('<span class="tg x">전국 모집 광고</span>');
+  if(x.deadline)t.push(`<span class="tg">${esc(x.deadline)}</span>`);
+  if(x.dup>1)t.push(`<span class="tg">같은 공고 ${x.dup}개</span>`);
+  const est=x.day?`<div class="meta">일급 ${x.day}만 × 26일 = 세전 ${Math.round(x.day*26)}만 · 실수령 약 ${Math.round(x.day*26*0.9)}만 (연장 미반영)</div>`:'';
+  return `<div class="scard"><div class="t"><span class="src" style="background:${x.src==='사람인'?'#3b5bdb':'#00a5ff'}">${x.src}</span><a href="${x.url}" target="_blank">${esc(x.title)}</a></div><div class="meta">${esc(x.company)} · ${esc((x.loc||'').replace(/\s+/g,' ').slice(0,40))}${x.posted?' · 등록 '+x.posted.slice(5).replace('-','/'):''}</div>${est}<div class="tags">${t.join('')}</div></div>`;}
 function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function card({j,s,hard,c,T}){
   const f=j.flags,isNew=days(j.first,today)<=2&&j.status==='모집중';
@@ -309,10 +337,9 @@ function card({j,s,hard,c,T}){
   <details><summary>원문 조건 · 신뢰 ${T.t} (${tlab(T.t)})</summary><ul class="why">${T.red.map(r=>`<li class="r">${esc(r)}</li>`).join('')}${T.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><pre>${body}</pre></details></div>
   <div class="money"><div class="l">실수령 월 예상</div><div class="v">${won(c.net)}</div><div class="l">세전 ${won(c.gross)} · ${c.role?esc(c.role.role)+' '+c.role.w+'만':''}${c.monthly?' (월급)':' × '+j.gongsu+'공수'}${j.ilbi?' + 일비×26':''}</div></div></div>`;
 }
-document.getElementById('trade').onchange=e=>{ST.trade=e.target.value;render()};
 document.getElementById('sort').onchange=e=>{ST.sort=e.target.value;render()};
-Promise.all([fetch('jobs.json?'+Date.now()).then(r=>r.json()),fetch('safety.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,sf])=>{D=d;S=sf;TAB=location.hash.slice(1)||'work';
-  document.getElementById('upd').textContent='갱신 '+d.updated+' · 출처 키워크';
+Promise.all([fetch('jobs.json?'+Date.now()).then(r=>r.json()),fetch('safety.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch('trades_ext.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,sf,xt])=>{D=d;S=sf;X=xt;TAB=location.hash.slice(1)||'work';
+  document.getElementById('upd').textContent='갱신 '+d.updated+' · 출처 키워크·사람인·잡코리아';
   const n=d.news||[];document.getElementById('news').innerHTML=n.length?n.map(x=>`<div><span class="d">${x.date}</span><a href="${x.url}" target="_blank">${esc(x.title)}</a>${x.note?'<div class="meta">'+esc(x.note)+'</div>':''}</div>`).join(''):'<div class="meta">아직 없음</div>';
   document.getElementById('foot').innerHTML='점수(100): 월 실수령 500 확실성 30 · 무자격 준기공 진입 25 · 성장(전기·배관·칸막이·방화마감) 20 · 숙식 15 · 신뢰점수÷10 (최대 10). 신뢰 60~69는 ×0.9, 60 미만은 ×0.8. 경력 요구·기공만 모집은 ×0.6 회색.<br>월 예상 = 단가 × 공수 + 일비 × 26일. 공수는 공고 문구로 추정: 연장 없음 26 · 주 2회 이상 30 · 풀연장 39 · 철야/야간 43 (실제 연장 횟수는 통화로 확인). 실수령 = 세전 × 0.9(4대보험·일용세), 3.3% 공고는 × 0.967.<br><b>신뢰점수(100)</b>: 게시자 확인 25(사업자인증 25·직접 18·앱 15·밴드/카페 수집 6) · 업체 실명 15(업체명이 삼성·SK하이닉스·기타면 3) · 단가 현실성 20(조공 단가가 키워크 30일 실측 중앙값 +12% 이내 20, +25% 이내 10, 그 이상 0 = 미끼 의심) · 조건 구체성 20(근무시간·서류·인원·숙식·4대보험) · 일관성 10(숙소 제공인데 출퇴근만 등 모순 감점) · 신선도 10(7일 10·14일 7·30일 3·그 이상 0). 선입금·교육비·소개비·보증금 문구 −30, 메신저만 연락 −5. 80↑ 높음 · 60~79 보통 · 60 미만은 통화 전에 협력사명·4대보험·지급일 확인.<br>NEW = 이 피드에서 처음 본 지 3일 이내. 원문은 키워크 공고(밴드·카페 글을 AI가 요약한 것이 섞여 있어 단가는 원문 확인).';
   render();});
