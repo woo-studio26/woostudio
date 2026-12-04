@@ -1,0 +1,67 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>당근 문의 브리핑 · 월성삼정그린코아 84A</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0e0f12;color:#f2f2f2;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+#deck{position:fixed;inset:0 0 132px 0;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 22px 10px}
+.slide{position:absolute;inset:0;padding:max(28px,env(safe-area-inset-top)) 24px 16px;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:translateX(30px);transition:.45s;pointer-events:none;max-width:980px;margin:0 auto}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.kick{color:#ff8a3d;font-weight:700;font-size:15px;letter-spacing:.02em}
+h1{font-size:clamp(32px,8vw,64px);line-height:1.15;font-weight:800}
+h2{font-size:clamp(26px,6.5vw,48px);font-weight:800;line-height:1.2}
+h2 small{font-size:.45em;color:#aaa;font-weight:600}
+.big{font-size:clamp(46px,13vw,104px);font-weight:900;color:#ffd166;line-height:1}
+.big2{margin-top:6px;font-size:clamp(18px,4.6vw,28px);font-weight:800;color:#ffd166}
+.sub{color:#bbb;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#23262d;border:1px solid #333;border-radius:99px;padding:8px 14px;font-size:16px;font-weight:600}
+.list{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:12px}
+.list li{counter-increment:n;background:#181a1f;border-radius:14px;padding:14px 16px 14px 52px;position:relative;font-size:clamp(17px,4.4vw,24px);line-height:1.4}
+.list li:before{content:counter(n);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:#ff8a3d;color:#111;font-weight:800;text-align:center;line-height:28px;font-size:16px}
+.list b{color:#ffd166}
+.slide img{width:100%;max-height:62vh;object-fit:contain;border-radius:12px;background:#fff}
+.note{color:#aaa;font-size:15px}
+.steps{display:flex;flex-direction:column;gap:10px}.steps div{background:#181a1f;border-left:5px solid #ff8a3d;border-radius:10px;padding:12px 14px;font-size:clamp(15px,4vw,21px);line-height:1.45;color:#ddd}
+.steps b{display:block;color:#ffd166;font-size:1.05em;margin-bottom:3px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em 1fr 4em;align-items:center;gap:10px;font-size:clamp(15px,4vw,20px)}
+.bar i{display:block;height:22px;border-radius:6px;background:linear-gradient(90deg,#ff8a3d,#ffd166);width:0;transition:width 1s .2s}
+.bar em{font-style:normal;font-weight:800;text-align:right}
+#ctl{position:fixed;left:0;right:0;bottom:0;padding:10px 16px max(14px,env(safe-area-inset-bottom));background:#15171b;border-top:1px solid #262930}
+#cap{font-size:15px;color:#cfcfcf;line-height:1.4;height:2.8em;overflow:hidden;margin-bottom:8px}
+#prog{height:6px;background:#2a2d34;border-radius:3px;overflow:hidden;margin-bottom:10px}#prog i{display:block;height:100%;width:0;background:#ff8a3d}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row button{background:#23262d;color:#fff;border:0;border-radius:12px;font-size:20px;height:48px;min-width:64px;font-weight:700}
+#play{flex:1;background:#ff8a3d;color:#111;font-size:20px}
+#cnt{color:#999;font-size:14px;min-width:3.2em;text-align:center}
+#start{position:fixed;inset:0;background:rgba(10,11,14,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;text-align:center;padding:24px}
+#start button{background:#ff8a3d;color:#111;border:0;border-radius:99px;font-size:26px;font-weight:800;padding:22px 44px}
+#start p{color:#aaa;font-size:15px}
+</style></head><body>
+<div id="deck"></div>
+<div id="ctl"><div id="cap"></div><div id="prog"><i></i></div>
+<div class="row"><button id="prev">◀</button><button id="play">▶ 재생</button><span id="cnt"></span><button id="next">▶▶</button></div></div>
+<div id="start"><div class="kick">AI 음성 브리핑</div><h2 id="stitle"></h2><button id="go">▶ 브리핑 듣기</button><p>한 번 누르면 끝까지 자동으로 넘어가요 · 화면 꺼져도 소리는 계속</p></div>
+<audio id="au" src="brief.m4a" preload="auto"></audio>
+<script>
+const D={"title": "당근 문의 브리핑 · 월성삼정그린코아 84A", "version": "wolseong84a-v1", "total": 221.65, "slides": [{"html": "<div class='kick'>당근 · 우스튜디오 문의 · 12/4 11:12<\/div><h1>월성삼정그린코아<br>에듀파크 84A<\/h1><div class='big'>약 464만 원<\/div><div class='sub'>VAT 포함 · 공급가 422만<\/div><div class='chips'><span>임대용 부분공사<\/span><span>공사 3일<\/span><span>27.2.3(수) 시작<\/span><\/div>", "bars": null, "say": "당근 우스튜디오로 들어온 문의 브리핑입니다. 오늘 오전 11시 12분, 닉네임 민 고객이 보낸 건이고요. 현장은 달서구 월성동, 월성삼정그린코아에듀파크 84A, 32평입니다. 결론부터 말씀드리면, 견적은 부가세 포함 약 464만 원. 공사는 3일이고, 내년 2월 3일 수요일에 시작합니다.", "at": 0.0}, {"html": "<div class='kick'>고객 요청 · 임대용, 가성비 제품<\/div><h2>요청 4가지<\/h2><ol class='list'><li><b>거실·복도 벽<\/b> 에코카라트 철거 → 실크 도배 (화이트톤)<\/li><li><b>거실 벽 1면<\/b> 아트월 타일 600×1200<\/li><li><b>거실 천장<\/b> 매립등 12개 중 6개 철거 → 띄움 도배 + 실링팬<\/li><li><b>일정<\/b> 세입자 2/2 퇴거 → 2/3부터 공사, 실측 방문 일정 요청<\/li><\/ol>", "bars": null, "say": "고객 요청은 네 가지입니다. 세 놓을 집이라 관리 쉽고 싼 제품으로 해 달라는 조건이고요. 첫째, 거실 양쪽 벽이랑 복도 벽에 붙은 에코카라트 조습타일을 떼고 화이트톤 실크 벽지로 도배. 둘째, 거실 벽 한 면은 600에 1200 대형 타일로 아트월. 셋째, 거실 천장 매립등 12개 중에 6개만 남기고 철거, 구멍은 띄움 도배로 가리고, 실링팬 한 대 설치. 넷째, 기존 세입자가 2월 2일에 나가니까 3일부터 공사, 실측 필요하면 방문 날짜도 알려 달라고 했습니다.", "at": 23.88}, {"html": "<div class='kick'>고객이 보낸 도면 · 파란 선 = 철거·도배 벽<\/div><img src='plan.jpg' alt='도면'><div class='note'>천장고 2,310 · 거실 벽 3,824 / 3,670 · 거실 폭 4,490<\/div>", "bars": null, "say": "고객이 보낸 도면입니다. 파란 선으로 표시한 곳이 철거하고 도배할 벽이에요. 거실 왼쪽 벽 3미터 82, 오른쪽 벽 3미터 67, 그리고 현관에서 방으로 가는 복도 벽입니다. 천장고는 2미터 31이고요. 이 치수로 에코카라트 철거 면적을 약 30제곱미터로 잡았습니다.", "at": 60.1}, {"html": "<div class='kick'>현장 사진<\/div><img src='photos.jpg' alt='현장사진'><div class='note'>복도 벽 · 팬트리 유리문 벽 · 거실 천장 매립등과 아트월 벽<\/div>", "bars": null, "say": "현장 사진입니다. 왼쪽이 복도 벽, 가운데가 팬트리 유리 미닫이문 옆 벽, 둘 다 에코카라트로 덮여 있습니다. 오른쪽이 거실 천장인데요, 우물천장 안에 매립등이 쭉 박혀 있고, 창 옆 왼쪽 벽이 아트월 자리입니다. 저는 안방 쪽 벽, 3미터 67 벽으로 봤습니다.", "at": 82.12}, {"html": "<div class='kick'>공사 진행 · 3일<\/div><h2>2/3 수 ~ 2/5 금<\/h2><div class='steps'><div><b>1일차 · 2/3 수<\/b>보양 → 에코카라트 철거·폐기물<br>매립등 6개 철거·결선<br>석고보드 9.5T 덧방, 천장 메움·팬 보강<\/div><div><b>2일차 · 2/4 목<\/b>아트월 포세린 600×1200 15장<br>기공 1 + 조공 1<\/div><div><b>3일차 · 2/5 금<\/b>실크 도배 (벽 20㎡ + 천장 17㎡ 띄움)<br>실링팬 설치 · 청소<\/div><\/div>", "bars": null, "say": "공사는 이렇게 진행합니다. 첫날 2월 3일 수요일, 엘리베이터랑 바닥 보양하고 에코카라트 철거, 폐기물 반출. 같은 날 전기가 매립등 6개 떼고 선 정리하고, 목수가 뜯긴 벽에 석고보드 9.5미리 한 겹 덧대서 면을 평평하게 잡습니다. 천장 등 구멍 메우고 실링팬 자리 보강도 이때 합니다. 둘째 날 목요일은 아트월 타일, 기공 한 명 조공 한 명. 셋째 날 금요일에 도배하고 마지막에 실링팬 달고 청소하면 끝입니다.", "at": 102.64}, {"html": "<div class='kick'>견적 · 직접공사비 383.8만<\/div><h2>합계 464.3만 <small>VAT 포함<\/small><\/h2><div class='bars' id='bars'><\/div><div class='note'>+ 이윤·관리 10% 38.3만 · 부가세 42.2만<\/div>", "bars": [["아트월 타일", 105], ["도배", 77.5], ["목공(덧방·보강)", 72.3], ["철거·보양", 70], ["전기·실링팬", 59]], "say": "견적 금액입니다. 아트월 타일이 105만으로 제일 크고요, 도배 77만 5천, 목공 72만 3천, 철거랑 보양 70만, 전기하고 실링팬이 59만. 직접공사비가 383만 8천 원이고, 여기에 이윤 관리비 10퍼센트 38만 3천, 부가세 42만 2천 붙어서 합계 464만 3천 원입니다. 고객한테는 430에서 480만 선, 실측 후 확정으로 말하는 걸 추천합니다.", "at": 134.13}, {"html": "<div class='kick'>사장님 확인할 것<\/div><h2>제가 가정한 값<\/h2><ol class='list'><li><b>일당<\/b> 철거 20 · 목수 30 · 타일 기공 35 · 도배 25만<\/li><li><b>제품<\/b> 타일 장당 2만 · 실링팬 26만 (모델 미정)<\/li><li><b>아트월 위치<\/b> 안방 쪽 벽(3,670)으로 봄<\/li><li><b>부분 도배<\/b> 기존 벽지와 색 차이 → 특기사항에 넣음<\/li><\/ol>", "bars": null, "say": "확인하실 것 네 가지입니다. 하나, 인건비 일당을 철거 20만, 목수 30만, 타일 기공 35만, 도배 25만으로 넣었는데 실제 쓰시는 단가랑 맞는지. 둘, 타일은 장당 2만 원, 실링팬은 26만 원으로 가정했고 모델은 아직 안 골랐습니다. 셋, 아트월 벽은 안방 쪽 벽으로 봤습니다. 넷, 일부만 도배하니까 기존 벽지랑 색 차이 날 수 있다는 건 견적서 특기사항에 넣어 뒀습니다.", "at": 164.02}, {"html": "<div class='kick'>다음 할 일<\/div><h2>지금 결정할 것<\/h2><ol class='list'><li><b>답장 보낼지<\/b> \"430~480만 선, 3일, 실측 후 확정\" + 방문 날짜 질문<\/li><li><b>실측 방문<\/b> 세입자 거주 중 → 고객과 날짜 조율<\/li><li><b>당근전문가 장판·마루<\/b> 수성구 용학로 건 · 48시간 마감 내일 아침<\/li><\/ol><div class='big2'>슬랙에 \"보내\" 한마디면 답장 발송<\/div>", "bars": null, "say": "마지막으로 지금 정하실 것입니다. 고객 답장은 430에서 480만 선, 공사 3일, 실측 후 확정, 그리고 방문 가능한 날짜 물어보는 내용으로 준비해 뒀습니다. 슬랙에 보내라고 한마디만 하시면 제가 당근으로 보냅니다. 그리고 같은 프로필에 수성구 용학로 장판 마루 견적 요청이 하나 더 와 있는데, 48시간 마감이 내일 아침입니다. 이상 브리핑 마칩니다.", "at": 194.28}]};window.BRIEF={version:D.version};
+const deck=document.getElementById('deck'),au=document.getElementById('au'),cap=document.getElementById('cap'),pg=document.querySelector('#prog i'),cnt=document.getElementById('cnt'),pb=document.getElementById('play');
+document.getElementById('stitle').textContent=D.title;
+D.slides.forEach((s,i)=>{const el=document.createElement('section');el.className='slide';el.innerHTML=s.html;deck.appendChild(el);
+ if(s.bars){const box=el.querySelector('.bars'),mx=Math.max(...s.bars.map(b=>b[1]));box.innerHTML=s.bars.map(b=>`<div class="bar"><span>${b[0]}</span><i data-w="${b[1]/mx*100}"></i><em>${b[1]}만</em></div>`).join('')}});
+const els=[...deck.children];let cur=-1;
+function show(i){if(i===cur)return;cur=i;els.forEach((e,k)=>e.classList.toggle('on',k===i));cap.textContent=D.slides[i].say;cnt.textContent=(i+1)+' / '+els.length;
+ els[i].querySelectorAll('.bar i').forEach(b=>{b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=b.dataset.w+'%'))});
+ if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:(i+1)+'. '+els[i].querySelector('h1,h2,.kick').textContent,artist:'우스튜디오 AI 브리핑',album:D.title})}
+function idx(t){let k=0;D.slides.forEach((s,i)=>{if(t>=s.at-0.05)k=i});return k}
+au.addEventListener('timeupdate',()=>{show(idx(au.currentTime));pg.style.width=(au.currentTime/(au.duration||D.total)*100)+'%'});
+au.addEventListener('play',()=>pb.textContent='❚❚ 일시정지');au.addEventListener('pause',()=>pb.textContent='▶ 재생');
+au.addEventListener('ended',()=>{pb.textContent='↺ 다시 듣기'});
+const seek=i=>{i=Math.max(0,Math.min(els.length-1,i));au.currentTime=D.slides[i].at+0.01;show(i);if(au.paused)au.play()};
+pb.onclick=()=>{if(au.ended){au.currentTime=0;au.play()}else au.paused?au.play():au.pause()};
+document.getElementById('prev').onclick=()=>seek(cur-1);document.getElementById('next').onclick=()=>seek(cur+1);
+document.getElementById('go').onclick=()=>{document.getElementById('start').style.display='none';au.play()};
+if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('previoustrack',()=>seek(cur-1));navigator.mediaSession.setActionHandler('nexttrack',()=>seek(cur+1))}
+let sx=0;deck.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)seek(cur+(dx<0?1:-1))});
+show(0);
+</script></body></html>
