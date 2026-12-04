@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 07:43",
+ "updated": "2026-12-05 07:39",
  "items": [
   {
    "src": "잡코리아",
@@ -62,7 +62,7 @@
    "edu": "학력무관",
    "type": "기간제·계약직",
    "salary": "",
-   "deadline": "~ 12/06(일)",
+   "deadline": "내일마감",
    "posted": "",
    "sector": "> 보조공 , 가스설비",
    "region": "용인",
@@ -364,7 +364,7 @@
    "salary": "",
    "deadline": "~ 12/14(월)",
    "posted": "",
-   "sector": "> 가스설비 , 기술엔지니어 , 설비OP , 설비보수 , AutoCAD 외",
+   "sector": "> 가스설비 , 기술엔지니어 , 설비OP , 설비보수 , 기계설계 외",
    "region": "청주",
    "level": "관리·기술·제조직",
    "kind": "가스(SUS·오비탈)",
@@ -576,31 +576,6 @@
    "month": null,
    "first": "2026-12-02",
    "note": "⚠ 상세 '보조공 14.5만부터', 목록 15만"
-  },
-  {
-   "src": "잡코리아",
-   "id": "jk50403495",
-   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50403495",
-   "title": "(주)에스비 (반도체 배관 및 반도체 기구조립) 팀원 채용",
-   "company": "에스비해양",
-   "loc": "충남 아산시 외 1",
-   "career": "경력무관",
-   "edu": "",
-   "type": "",
-   "salary": "",
-   "deadline": "",
-   "posted": "",
-   "sector": "반도체·디스플레이·광학, 생산직종사자",
-   "region": "천안·아산",
-   "level": "조공·보조",
-   "kind": "미구분",
-   "core": false,
-   "beginner": true,
-   "lodge": false,
-   "q": "가스 배관 반도체",
-   "day": null,
-   "month": null,
-   "first": "2026-12-02"
   },
   {
    "src": "사람인",
