@@ -481,7 +481,6 @@ function drawMat(){var el=document.getElementById('mat'); if(!el)return; var k=s
    if(state.pat==='antique')return MI.panelA; if(state.pat==='stdbrick')return MI.panelB; return MI.panel;}
  MQ[k].forEach(function(q){var it=q[0]==='panel'?panelItem():MI[q[0]],a=it[5]*q[1];t+=a;h+='<div class="mi"><img src="'+it[2]+'" alt=""><div><b>'+it[0]+'</b><div class="sp">'+it[1]+'</div><a href="'+it[3]+'" target="_blank" rel="noopener">'+it[4]+' 상품 보기 ↗</a></div><div class="am">'+a.toLocaleString('ko-KR')+'원<small>'+it[5].toLocaleString('ko-KR')+' × '+q[1]+it[6]+'</small></div></div>';});
  h+='<div class="mtot"><span>합계 (VAT 포함, 배송비 별도)</span><span>'+t.toLocaleString('ko-KR')+'원</span></div><div class="note" style="display:block">대림우드 상품은 착불 화물(경기 이천 출고). 스타코는 색상 옵션 없음(흰색), 앤틱 브릭·스탠다드 브릭은 색상 선택 가능. 부자재는 화이트 선택(브릭이면 그레이·블랙도 검토). 문의 대림우드 1544-1660.</div>';
- h+='<div class="note" style="display:block">사이딩 구매처 비교('+PN+'): 대림우드 3박스 '+(PP.dw*3).toLocaleString('ko-KR')+' / 네이버 케이패널 3박스 '+(PP.kp*3).toLocaleString('ko-KR')+' (차이 '+((PP.dw-PP.kp)*3).toLocaleString('ko-KR')+'). 케이패널 엔틱브릭은 기본가 +8,800 옵션. 판 24장 = 4줄 × 6장, 3박스에 여유 0장(파손 대비 1장 여유 원하면 4박스). 케이패널은 색상 옵션이 있고(화면 색상 버튼과 같은 이름), 부자재 단가는 미공개(010-6460-1994). 구매처를 나누면 착불 화물비가 두 번 나올 수 있음.</div>';
  el.innerHTML=h;
  el.querySelectorAll('#sup button').forEach(function(b){b.onclick=function(){SUP=b.dataset.v;drawMat();};});}
 // ---- UI ----
