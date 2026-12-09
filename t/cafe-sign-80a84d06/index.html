@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>간판 바탕 시안 (메탈사이딩·징크) | 우스튜디오</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1d1d1f;background:#eef0f2}
+#wrap{display:flex;flex-direction:column;height:100%}
+#view{flex:1;position:relative;min-height:320px}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+.cams{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.cams button{border:0;background:rgba(255,255,255,.88);padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer}
+.tag{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:6px 10px;border-radius:8px}
+#panel{background:#fff;padding:12px 14px 16px;border-top:1px solid #ddd;max-height:46%;overflow:auto}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.lbl{font-size:12px;color:#6e6e73;width:56px;flex:none}
+.seg{display:inline-flex;background:#f0f0f2;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:7px;font-size:14px;cursor:pointer;color:#333}
+.seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{border:2px solid transparent;border-radius:10px;padding:3px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:66px}
+.sw button.on{border-color:#0a84ff}
+.sw i{display:block;width:52px;height:30px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
+.sw span{font-size:10.5px;line-height:1.2;margin-top:3px;color:#333;text-align:center}
+.note{font-size:11.5px;color:#6e6e73;margin-top:8px;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:10px}
+th,td{border-bottom:1px solid #eee;padding:6px 4px;text-align:left;vertical-align:top}
+th{color:#6e6e73;font-weight:500;font-size:11.5px}
+td.on{background:#eef6ff}
+b.k{color:#0a84ff}
+.detail{display:none}
+body.show .detail{display:block}
+body.show table.detail{display:table}
+.mode.detail{display:none}body.show .mode.detail{display:flex}
+.mat{margin-top:14px}
+.mat h3{font-size:14px;margin:14px 0 6px}
+.mi{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}
+.mi img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#f2f2f2}
+.mi b{font-size:13px}.mi .sp{font-size:11.5px;color:#6e6e73;line-height:1.4}
+.mi a{font-size:12px;color:#0a84ff;text-decoration:none}
+.mi .am{text-align:right;font-size:13px;font-weight:600;white-space:nowrap}.mi .am small{display:block;font-weight:400;color:#6e6e73;font-size:11px}
+.mtot{display:flex;justify-content:space-between;font-weight:700;font-size:14px;padding:10px 0}
+.mode{display:flex;background:#f0f0f2;border-radius:10px;padding:3px;margin-bottom:8px}
+.mode button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-size:14px;cursor:pointer;color:#444}
+.mode button.on{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12);color:#111}
+.stp{display:none}.stepmode .stp{display:block}.stepmode .vw{display:none}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.steps button{flex:none;border:1px solid #ddd;background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;color:#555}
+.steps button.done{background:#f3f4f6;color:#333}.steps button.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+.kind{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:2px}
+.kind.m{background:#fbf0cf;color:#8a6a00}.kind.s{background:#ffe6d3;color:#b04a00}.kind.w{background:#ddeafd;color:#1d5fbf}.kind.x{background:#eee;color:#555}
+.sttl{font-size:16px;font-weight:700}.sdesc{font-size:13.5px;line-height:1.55;color:#333;margin:4px 0}
+.smeta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#666}.smeta b{color:#222}
+.snav{display:flex;gap:8px;margin-top:8px}.snav button{flex:1;border:0;border-radius:10px;padding:10px;font-size:14px;cursor:pointer;background:#f0f0f2}.snav button.pri{background:#0a84ff;color:#fff;font-weight:600}
+.sdiff{margin-top:10px;font-size:12px;color:#555;line-height:1.55}
+.lab{background:rgba(255,255,255,.95);border-radius:8px;padding:4px 8px;font-size:12px;line-height:1.3;box-shadow:0 1px 4px rgba(0,0,0,.18);white-space:nowrap;pointer-events:none;border-left:4px solid #999}
+.lab.m{border-color:#e0b84a}.lab.s{border-color:#ff7a1a}.lab.w{border-color:#2f80ed}.lab.x{border-color:#777}.lab b{display:block}
+.slegend{position:absolute;left:10px;top:52px;display:none;gap:6px;flex-wrap:wrap}.stepmode .slegend{display:flex}
+.slegend span{background:rgba(255,255,255,.9);border-radius:999px;padding:3px 9px;font-size:11px;display:flex;align-items:center;gap:5px}.slegend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.smeta.detail{display:none}body.show .smeta.detail{display:flex}
+.cnote{font-size:11.5px;color:#6e6e73;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="view">
+    <div class="cams">
+      <button data-cam="iso">전체</button><button data-cam="front">정면</button><button data-cam="side">측면</button><button data-cam="corner">코너</button>
+    </div>
+    <div class="tag" id="tag"></div>
+    <div class="slegend"><span><i style="background:#e8d79a"></i>자재</span><span><i style="background:#ff7a1a"></i>부자재</span><span><i style="background:#d63b3b"></i>피스</span><span><i style="background:#2f80ed"></i>실리콘</span></div>
+  </div>
+  <div id="panel">
+    <div class="mode detail" id="mode"><button data-v="view" class="on">시안 보기</button><button data-v="step">시공 순서</button></div>
+    <div class="stp">
+      <div class="steps" id="steps"></div>
+      <div><span class="kind" id="skind"></span><span class="sttl" id="sttl"></span></div>
+      <div class="sdesc" id="sdesc"></div>
+      <div class="smeta detail" id="smeta"></div>
+      <div class="snav"><button id="sprev">이전</button><button id="splay">자동 재생</button><button class="pri" id="snext">다음 단계</button></div>
+      <div class="sdiff"><b>자재</b>는 벽에 보이는 판(사이딩), <b>부자재</b>는 판을 받치고·끼우고·잘린 끝을 덮는 틀입니다. 순서는 부자재 → 자재 → 마감 부자재 → 실리콘. 가로 시공 기준, 코너 부분을 확대해 보여 줍니다.</div>
+    </div>
+    <div class="vw">
+    <div class="row"><span class="lbl">자재</span>
+      <div class="seg" id="kind"><button data-v="siding" class="on">메탈사이딩</button><button data-v="zinc">징크</button></div></div>
+    <div class="row" id="orientRow"><span class="lbl">시공 방향</span>
+      <div class="seg" id="orient"><button data-v="h" class="on">가로 시공</button><button data-v="v">세로 시공</button></div></div>
+    </div>
+    <div class="row"><span class="lbl">패턴</span>
+      <div class="seg" id="pattern"></div></div>
+    <div class="row"><span class="lbl">색상</span><div class="sw" id="colors"></div></div>
+    <div class="note detail">케이패널 메탈사이딩(16T × 380 × 3000, 8장/박스) 실제 옵션 이름입니다. 화면 색은 근사치라 실물 샘플로 확인하세요. 원형 간판 Ø1m 자리는 표시용입니다.</div>
+    <div class="cnote">화면 색상은 실제와 다를 수 있어 실물 샘플로 최종 확인합니다.</div>
+    <div class="mat detail" id="mat"></div>
+    <div class="detail dwg" id="dwg"><h3 style="font-size:14px;margin:16px 0 6px">시공 디테일 (자재·부자재 연결)</h3>
+      <div style="overflow-x:auto;border:1px solid #eee;border-radius:10px"><svg style="width:100%;min-width:720px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e6e1d8"/><line x1="0" y1="0" x2="0" y2="8" stroke="#b8b0a4" stroke-width="2"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="1200" height="860" fill="#fff"/>
+<text x="24" y="34" font-size="20" font-weight="700" fill="#222">메탈사이딩 간판 바탕 시공 디테일 (가로 시공, 하지 없이 벽 직접 고정)</text>
+<text x="24" y="56" font-size="12.5" fill="#666">전면 5m · 측면 12m · 높이 1.52m = 380×4줄(자르지 않음) · 사이딩 16×380×3000 · 개략도(부자재 단면 형상은 제조사별로 다름)</text>
+<rect x="20" y="74" width="370" height="770" fill="none" stroke="#ddd" rx="10"/>
+<text x="34" y="98" font-size="14.5" font-weight="700" fill="#222">A. 전체 세로 단면</text>
+<text x="34" y="116" font-size="11.5" fill="#777">외부 ← | → 벽 · 축척 약 1/12 (두께 과장)</text>
+<rect x="270" y="134.0" width="70" height="552.0" fill="url(#hatch)" stroke="#b8b0a4" stroke-width="1" />
+<text x="305" y="422.0" font-size="12" fill="#555" text-anchor="middle" transform="rotate(90 305 422.0)">기존 벽 (파벽돌·합판 철거 후)</text>
+<rect x="262" y="134.0" width="78" height="96.0" fill="#cfc8bb" stroke="#a59d8f" stroke-width="1" />
+<text x="256" y="186.0" font-size="12" fill="#222" text-anchor="end">기존 화강석 띠</text>
+<polyline points="270,232.0 252,232.0 252,244.0" fill="none" stroke="#8e9399" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="258" y="230.0" width="12" height="91.19999999999999" fill="#f4e7b5" stroke="#55585c" stroke-width="1.6" />
+<line x1="255" y1="230.0" x2="270" y2="230.0" stroke="#333" stroke-width="2"/>
+<rect x="267" y="229.0" width="18.0" height="8" fill="#e9e9e9" stroke="#999" stroke-width="1" />
+<line x1="253" y1="233.0" x2="287" y2="233.0" stroke="#c0392b" stroke-width="3"/>
+<line x1="253" y1="227.0" x2="253" y2="239.0" stroke="#c0392b" stroke-width="3"/>
+<rect x="258" y="321.2" width="12" height="91.19999999999999" fill="#f4e7b5" stroke="#55585c" stroke-width="1.6" />
+<line x1="255" y1="321.2" x2="270" y2="321.2" stroke="#333" stroke-width="2"/>
+<rect x="267" y="320.2" width="18.0" height="8" fill="#e9e9e9" stroke="#999" stroke-width="1" />
+<line x1="253" y1="324.2" x2="287" y2="324.2" stroke="#c0392b" stroke-width="3"/>
+<line x1="253" y1="318.2" x2="253" y2="330.2" stroke="#c0392b" stroke-width="3"/>
+<rect x="258" y="412.4" width="12" height="91.19999999999999" fill="#f4e7b5" stroke="#55585c" stroke-width="1.6" />
+<line x1="255" y1="412.4" x2="270" y2="412.4" stroke="#333" stroke-width="2"/>
+<rect x="267" y="411.4" width="18.0" height="8" fill="#e9e9e9" stroke="#999" stroke-width="1" />
+<line x1="253" y1="415.4" x2="287" y2="415.4" stroke="#c0392b" stroke-width="3"/>
+<line x1="253" y1="409.4" x2="253" y2="421.4" stroke="#c0392b" stroke-width="3"/>
+<rect x="258" y="503.59999999999997" width="12" height="91.19999999999999" fill="#f4e7b5" stroke="#55585c" stroke-width="1.6" />
+<line x1="255" y1="503.59999999999997" x2="270" y2="503.59999999999997" stroke="#333" stroke-width="2"/>
+<rect x="267" y="502.59999999999997" width="18.0" height="8" fill="#e9e9e9" stroke="#999" stroke-width="1" />
+<line x1="253" y1="506.59999999999997" x2="287" y2="506.59999999999997" stroke="#c0392b" stroke-width="3"/>
+<line x1="253" y1="500.59999999999997" x2="253" y2="512.5999999999999" stroke="#c0392b" stroke-width="3"/>
+<polyline points="270,594.8 253,594.8 253,588.8" fill="none" stroke="#8e9399" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="60" y="638.0" width="210" height="43.19999999999993" fill="#1b5c46" stroke="none" stroke-width="1" />
+<text x="68" y="663.6" font-size="12" fill="#fff">기존 어닝</text>
+<text x="40" y="265.0" font-size="12" fill="#222">J채널 (상단)</text>
+<line x1="40" y1="270.0" x2="116.0" y2="270.0" stroke="#888" stroke-width="1"/>
+<line x1="116.0" y1="270.0" x2="252" y2="238.0" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="40" y="351.0" font-size="12" fill="#222">사이딩 16T × 380 (4줄)</text>
+<line x1="40" y1="356.0" x2="183.99999999999997" y2="356.0" stroke="#888" stroke-width="1"/>
+<line x1="183.99999999999997" y1="356.0" x2="258" y2="302.0" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="40" y="423.0" font-size="12" fill="#222">칼블럭 Ø6 + 피스 M6×30</text>
+<line x1="40" y1="428.0" x2="182.6" y2="428.0" stroke="#888" stroke-width="1"/>
+<line x1="182.6" y1="428.0" x2="268" y2="343.4" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="40" y="619.8" font-size="12" fill="#222">스타터 (맨 아래)</text>
+<line x1="40" y1="624.8" x2="140.39999999999998" y2="624.8" stroke="#888" stroke-width="1"/>
+<line x1="140.39999999999998" y1="624.8" x2="253" y2="591.8" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<line x1="360" y1="230.0" x2="360" y2="594.8" stroke="#999" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="366" y="416.4" font-size="11.5" fill="#666">1520</text>
+<line x1="380" y1="230.0" x2="380" y2="321.2" stroke="#999" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="386" y="279.6" font-size="11.5" fill="#666">380</text>
+<circle cx="264" cy="234.8" r="22" fill="none" stroke="#2f80ed" stroke-dasharray="4 3"/><text x="290" y="218.8" font-size="13" font-weight="700" fill="#2f80ed">B</text>
+<circle cx="264" cy="604.8" r="22" fill="none" stroke="#2f80ed" stroke-dasharray="4 3"/><text x="290" y="624.8" font-size="13" font-weight="700" fill="#2f80ed">C</text>
+<rect x="405" y="74" width="380" height="380" fill="none" stroke="#ddd" rx="10"/>
+<text x="419" y="98" font-size="14.5" font-weight="700" fill="#222">B. 상부 (화강석 띠 밑)</text>
+<text x="419" y="116" font-size="11.5" fill="#777">축척 약 1/0.5 · 2px = 1mm</text>
+<rect x="665" y="126" width="100" height="320" fill="url(#hatch)" stroke="#b8b0a4" stroke-width="1" />
+<rect x="605" y="126" width="160" height="58" fill="#cfc8bb" stroke="#a59d8f" stroke-width="1" />
+<text x="715" y="156" font-size="12" fill="#222" text-anchor="middle">화강석 띠</text>
+<polyline points="664,284 664,185 595,185 595,224" fill="none" stroke="#8e9399" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="649,185 649,212" fill="none" stroke="#8e9399" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="663" y="260" width="30.6" height="8" fill="#e9e9e9" stroke="#999" stroke-width="1" />
+<line x1="649" y1="264" x2="697" y2="264" stroke="#c0392b" stroke-width="3"/>
+<line x1="649" y1="258" x2="649" y2="270" stroke="#c0392b" stroke-width="3"/>
+<rect x="617" y="196" width="32" height="148" fill="#f4e7b5" stroke="none" stroke-width="1" />
+<polyline points="617,196 617,344" fill="none" stroke="#55585c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="617" y1="344" x2="665" y2="344" stroke="#333" stroke-width="1.6"/>
+<circle cx="598" cy="188" r="5" fill="#2f80ed"/>
+<text x="421" y="219" font-size="12" fill="#222">변성실리콘 (화강석 밑 이음)</text>
+<line x1="421" y1="224" x2="589.2" y2="224" stroke="#888" stroke-width="1"/>
+<line x1="589.2" y1="224" x2="591" y2="178" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="421" y="269" font-size="12" fill="#222">J채널 35×50 (화이트)</text>
+<line x1="421" y1="274" x2="550.0" y2="274" stroke="#888" stroke-width="1"/>
+<line x1="550.0" y1="274" x2="595" y2="208" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="421" y="319" font-size="12" fill="#222">맨 윗줄 사이딩 (4번째 줄)</text>
+<line x1="421" y1="324" x2="578.4" y2="324" stroke="#888" stroke-width="1"/>
+<line x1="578.4" y1="324" x2="619" y2="284" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="421" y="369" font-size="12" fill="#222">피스+칼블럭 @400</text>
+<line x1="421" y1="374" x2="522.8" y2="374" stroke="#888" stroke-width="1"/>
+<line x1="522.8" y1="374" x2="661" y2="264" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="421" y="436" font-size="11.5" fill="#666">맨 윗줄 위 날개를 피스로 고정한 뒤 J채널로 덮음 (10mm 이상 겹침)</text>
+<rect x="800" y="74" width="380" height="380" fill="none" stroke="#ddd" rx="10"/>
+<text x="814" y="98" font-size="14.5" font-weight="700" fill="#222">C. 하부 (스타터 · 첫 줄)</text>
+<text x="814" y="116" font-size="11.5" fill="#777">축척 약 1/0.5 · 2px = 1mm</text>
+<rect x="1060" y="126" width="100" height="320" fill="url(#hatch)" stroke="#b8b0a4" stroke-width="1" />
+<polyline points="1059,304 1059,374 1044,374 1044,362" fill="none" stroke="#8e9399" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1058" y="320" width="30.6" height="8" fill="#e9e9e9" stroke="#999" stroke-width="1" />
+<line x1="1044" y1="324" x2="1092" y2="324" stroke="#c0392b" stroke-width="3"/>
+<line x1="1044" y1="318" x2="1044" y2="330" stroke="#c0392b" stroke-width="3"/>
+<rect x="1028" y="134" width="32" height="232" fill="#f4e7b5" stroke="none" stroke-width="1" />
+<polyline points="1034,134 1028,142 1028,370 1042,370 1042,358" fill="none" stroke="#55585c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1059" y1="134" x2="1059" y2="366" stroke="#aaa" stroke-width="1.2"/>
+<rect x="830" y="414" width="230" height="26" fill="#1b5c46" stroke="none" stroke-width="1" />
+<text x="840" y="432" font-size="12" fill="#fff">기존 어닝 (아래)</text>
+<text x="816" y="319" font-size="12" fill="#222">스타터 8×35 (턱에 첫 줄 홈 걸기)</text>
+<line x1="816" y1="324" x2="1019.5999999999999" y2="324" stroke="#888" stroke-width="1"/>
+<line x1="1019.5999999999999" y1="324" x2="1044" y2="368" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="816" y="359" font-size="12" fill="#222">피스+칼블럭 @400</text>
+<line x1="816" y1="364" x2="917.8" y2="364" stroke="#888" stroke-width="1"/>
+<line x1="917.8" y1="364" x2="1056" y2="324" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="816" y="199" font-size="12" fill="#222">사이딩 첫 줄 16T</text>
+<line x1="816" y1="204" x2="917.8" y2="204" stroke="#888" stroke-width="1"/>
+<line x1="917.8" y1="204" x2="1028" y2="224" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="816" y="279" font-size="12" fill="#222">물끊기 (아래 끝 개방, 실리콘 금지)</text>
+<line x1="816" y1="284" x2="1029.0" y2="284" stroke="#888" stroke-width="1"/>
+<line x1="1029.0" y1="284" x2="1032" y2="370" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<rect x="405" y="470" width="380" height="374" fill="none" stroke="#ddd" rx="10"/>
+<text x="419" y="494" font-size="14.5" font-weight="700" fill="#222">D. 코너 평면 (아웃코너)</text>
+<text x="419" y="512" font-size="11.5" fill="#777">위에서 본 모습 · 2px = 1mm</text>
+<path d="M655,600 L773,600 L773,832 L655,832 Z" fill="url(#hatch)" stroke="#b8b0a4"/>
+<polyline points="735,599 654,599 654,680" fill="none" stroke="#8e9399" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="735,564 619,564 619,680" fill="none" stroke="#8e9399" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="735,564 735,599" fill="none" stroke="#8e9399" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="619,680 654,680" fill="none" stroke="#8e9399" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="711" y="568" width="62" height="32" fill="#f4e7b5" stroke="none" stroke-width="1" />
+<line x1="711" y1="568" x2="773" y2="568" stroke="#55585c" stroke-width="2.6"/>
+<rect x="623" y="656" width="32" height="176" fill="#f4e7b5" stroke="none" stroke-width="1" />
+<line x1="623" y1="656" x2="623" y2="832" stroke="#55585c" stroke-width="2.6"/>
+<circle cx="739" cy="582" r="4" fill="#2f80ed"/><circle cx="637" cy="684" r="4" fill="#2f80ed"/>
+<line x1="715" y1="602" x2="759" y2="602" stroke="#c0392b" stroke-width="3"/>
+<line x1="715" y1="596" x2="715" y2="608" stroke="#c0392b" stroke-width="3"/>
+<text x="421" y="551" font-size="12" fill="#222">아웃코너 40×40 (화이트)</text>
+<line x1="421" y1="556" x2="567.6" y2="556" stroke="#888" stroke-width="1"/>
+<line x1="567.6" y1="556" x2="619" y2="564" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="635" y="551" font-size="12" fill="#222">전면 사이딩 → 5m</text>
+<line x1="635" y1="556" x2="742.2" y2="556" stroke="#888" stroke-width="1"/>
+<line x1="742.2" y1="556" x2="765" y2="572" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="421" y="765" font-size="12" fill="#222">측면 사이딩 → 12m</text>
+<line x1="421" y1="770" x2="535.0" y2="770" stroke="#888" stroke-width="1"/>
+<line x1="535.0" y1="770" x2="627" y2="740" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="421" y="715" font-size="12" fill="#222">끝 5mm 띄우고 실리콘</text>
+<line x1="421" y1="720" x2="547.2" y2="720" stroke="#888" stroke-width="1"/>
+<line x1="547.2" y1="720" x2="739" y2="582" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="421" y="826" font-size="11.5" fill="#666">사이딩 끝은 코너 안쪽 날개 속으로 약 10~15mm 넣음</text>
+<rect x="800" y="470" width="380" height="180" fill="none" stroke="#ddd" rx="10"/>
+<text x="814" y="494" font-size="14.5" font-weight="700" fill="#222">E. 3m 판 이음 (아이조이너)</text>
+<text x="814" y="512" font-size="11.5" fill="#777">위에서 본 모습 · 2px = 1mm · 줄마다 같은 자리</text>
+<rect x="812" y="620" width="356" height="18" fill="url(#hatch)" stroke="#b8b0a4" stroke-width="1" />
+<polyline points="950.0,619 1030.0,619" fill="none" stroke="#8e9399" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="990,619 990,566" fill="none" stroke="#8e9399" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="950.0,566 1030.0,566" fill="none" stroke="#8e9399" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="816" y="586" width="162" height="32" fill="#f4e7b5" stroke="none" stroke-width="1" />
+<line x1="816" y1="586" x2="978" y2="586" stroke="#55585c" stroke-width="2.6"/>
+<rect x="1002" y="586" width="162" height="32" fill="#f4e7b5" stroke="none" stroke-width="1" />
+<line x1="1002" y1="586" x2="1164" y2="586" stroke="#55585c" stroke-width="2.6"/>
+<text x="816" y="561" font-size="12" fill="#222">아이조이너 27×40 (화이트)</text>
+<line x1="816" y1="566" x2="974.8" y2="566" stroke="#888" stroke-width="1"/>
+<line x1="974.8" y1="566" x2="954.0" y2="566" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="816" y="529" font-size="12" fill="#222">판 끝 5mm 띄움 (열팽창)</text>
+<line x1="816" y1="534" x2="962.6" y2="534" stroke="#888" stroke-width="1"/>
+<line x1="962.6" y1="534" x2="976" y2="594" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="816" y="638" font-size="11.5" fill="#666">이음 위치: 전면 코너에서 3m, 측면 3·6·9m (4곳 × 1.52m)</text>
+<rect x="800" y="664" width="380" height="180" fill="none" stroke="#ddd" rx="10"/>
+<text x="814" y="688" font-size="14.5" font-weight="700" fill="#222">F. 원형 간판 고정 (간판업체)</text>
+<text x="814" y="706" font-size="11.5" fill="#777">세로 단면 · 간판 깊이는 줄여 그림</text>
+<rect x="1100" y="714" width="60" height="122" fill="url(#hatch)" stroke="#b8b0a4" stroke-width="1" />
+<rect x="1084" y="714" width="16" height="122" fill="#f4e7b5" stroke="none" stroke-width="1" />
+<line x1="1084" y1="714" x2="1084" y2="836" stroke="#55585c" stroke-width="2.6"/>
+<rect x="994" y="720" width="90" height="110" fill="#fafafa" stroke="#8e5a6c" stroke-width="2" />
+<text x="1039" y="824" font-size="11" fill="#8e5a6c" text-anchor="middle">간판 (깊이 150)</text>
+<rect x="1082" y="769" width="18" height="14" fill="#ddd" stroke="#888" stroke-width="1" />
+<line x1="1054" y1="776" x2="1150" y2="776" stroke="#333" stroke-width="4"/>
+<rect x="1105" y="770" width="45" height="12" fill="#e9e9e9" stroke="#999" stroke-width="1" />
+<circle cx="1081" cy="766" r="3.5" fill="#2f80ed"/><circle cx="1081" cy="786" r="3.5" fill="#2f80ed"/>
+<text x="816" y="725" font-size="12" fill="#222">스페이서 파이프 (사이딩 눌림 방지)</text>
+<line x1="816" y1="730" x2="1027.6" y2="730" stroke="#888" stroke-width="1"/>
+<line x1="1027.6" y1="730" x2="1090" y2="769" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="816" y="809" font-size="12" fill="#222">앵커·볼트 규격: 간판업체 확인</text>
+<line x1="816" y1="814" x2="996.4" y2="814" stroke="#888" stroke-width="1"/>
+<line x1="996.4" y1="814" x2="1128" y2="782" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+<text x="816" y="767" font-size="12" fill="#222">구멍 주변 실리콘</text>
+<line x1="816" y1="772" x2="915.0" y2="772" stroke="#888" stroke-width="1"/>
+<line x1="915.0" y1="772" x2="1081" y2="786" stroke="#888" stroke-width="1" marker-end="url(#ar)"/>
+</svg></div>
+      <a href="detail.svg" target="_blank" rel="noopener" style="font-size:12px;color:#0a84ff;text-decoration:none">도면 크게 보기 ↗</a></div>
+    <table id="cmp" class="detail">
+      <tr><th></th><th>가로 시공</th><th>세로 시공</th></tr>
+      <tr><td>바탕 높이</td><td>1.52m (380 × 4줄, 자르지 않음)</td><td>1.52m = 세로 1.5m 조각 (판당 2조각)</td></tr>
+      <tr><td>사이딩</td><td>24장 → 3박스 (여유 0장)</td><td>46조각 = 23장 → 3박스 (여유 1장)</td></tr>
+      <tr><td>부자재</td><td>스타터 6, J채널 8, 아웃코너 1, 조이너 4</td><td>J채널 14 (위·아래·끝), 아웃코너 1</td></tr>
+      <tr><td>자재비</td><td><b>약 86.2만</b> (대림우드)</td><td><b>약 88.5만</b> (대림우드)</td></tr>
+      <tr><td>물 처리</td><td>제품 설계 방향, 위 판이 아래 판을 덮어 물이 밖으로 흐름</td><td>세로 이음으로 흐른 물이 하단 J채널에 모임 → 배수 구멍 필요</td></tr>
+      <tr><td>절단면</td><td>판 끝 8곳(이음·끝)</td><td>41조각 위아래 82곳 → J채널로 다 덮어야 함</td></tr>
+      <tr><td>보이는 선</td><td>가로선 3줄 + 3m마다 이음</td><td>380 간격 세로줄 40개, 이음 없음</td></tr>
+      <tr><td>판정</td><td><b class="k">추천</b></td><td>세로 시공 가능 여부를 케이패널에 먼저 확인</td></tr>
+    </table>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script>
+// ---- 데이터 (케이패널 스마트스토어 옵션, 2026-11-17 확인) ----
+var PATTERNS = {
+  stucco: {name:'스타코 & 마블스톤', price:140800, colors:[
+    ['스타코화이트','STC-06W','#ece9e2'],['마블스톤그레이','MST-07G','#8d8f90']]},
+  spandrel: {name:'스팬드럴', price:140800, colors:[
+    ['화이트','SPD-04W','#f0f0ed'],['그레이','SPD-04G','#8a8c8f'],['블랙','SPD-04BK','#2c2d30'],
+    ['레드브라운','SPD-04RB','#7a3c2c'],['내츄럴','SPD-04NT','#c7b18c'],['다크브라운','SPD-04DB','#4a3628']]},
+  longstone: {name:'모던 롱스톤', price:140800, colors:[
+    ['화이트','NLS-03W','#e9e7e1'],['그레이','NLS-03G','#8f9092'],['아이보리','NLS-03V','#ddd2bb'],
+    ['브라운','NLS-03BR','#6b4c38'],['블랙','NLS-03BK','#2f3033']]},
+  antique: {name:'앤틱 브릭', price:178000, colors:[
+    ['빈티지 레드','NTB-11VR','#a5583c'],['빈티지 베이지','NTB-11VB','#c3b8b1'],['빈티지 그레이','NTB-11VG','#939497']]},
+  stdbrick: {name:'스탠다드 브릭', price:162000, colors:[
+    ['오렌지','STB-09OR','#b0623a'],['화이트','STB-09W','#e4e3e0'],['그레이','STB-09G','#666768']]},
+  zinc: {name:'리얼징크', cat:'zinc', price:0, colors:[
+    ['다크그레이','HN 다크그레이','#5a5d62'],['메탈그레이','HN 메탈그레이','#7c7f83'],['라이트그레이','HN 라이트그레이','#b3b5b7'],
+    ['코르텐레드','HN 코르텐레드','#8a4a2e'],['브론즈','HN 브론즈','#6a5843'],['화이트','HN 화이트','#e8e8e6']]}
+};
+// 구매처별 사이딩 박스 가격: 대림우드 11/19 확인, 케이패널 11/17 확인
+var PRICE={stucco:{dw:162000,kp:140800},spandrel:{dw:162000,kp:140800},longstone:{dw:162000,kp:140800},antique:{dw:178000,kp:149600},stdbrick:{dw:162000,kp:140800},zinc:null};
+var state = {orient:'h', pat:'stucco', color:0};
+var SHOW=/detail/.test(location.hash);
+
+// ---- 장면 ----
+var view = document.getElementById('view');
+var renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+view.appendChild(renderer.domElement);
+var scene = new THREE.Scene(); scene.background = new THREE.Color('#dfe5ea');
+var camera = new THREE.PerspectiveCamera(40,1,0.1,200);
+var controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI*0.52;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a80,0.75));
+var sun = new THREE.DirectionalLight(0xffffff,0.75); sun.position.set(-8,12,10); scene.add(sun);
+
+// 좌표: SketchUp mm (x 오른쪽, y 안쪽, z 위) → three (x, z위→y, -y→z), m 단위
+function B(x0,y0,z0,x1,y1,z1,mat){
+  var w=Math.abs(x1-x0)/1000, d=Math.abs(y1-y0)/1000, h=Math.abs(z1-z0)/1000;
+  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set((x0+x1)/2000,(z0+z1)/2000,-(y0+y1)/2000); TARGET.add(m); return m;
+}
+function M(c,o){var p={color:c,roughness:.85,metalness:0}; if(o) for(var k in o)p[k]=o[k]; return new THREE.MeshStandardMaterial(p);}
+var brick=M('#a8462f'), stone=M('#c4bdb1'), glass=M('#5f8fbf',{transparent:true,opacity:.6,roughness:.2,metalness:.1});
+var awn=M('#1b5c46'), dark=M('#30353a',{roughness:.3}), frame=M('#b0b0aa',{metalness:.4,roughness:.4}), wood=M('#7a4e2d');
+var ground=M('#7d7f80'), rail=M('#1d1d1d'), block=M('#bdbdb7'), trim=M('#9a9893',{metalness:.3,roughness:.5});
+
+var BASE=new THREE.Group(); scene.add(BASE); var TARGET=BASE;
+var fw=4200, sw=11000, zb1=4400, zs=4800, zg=7800;
+// 브릭 질감
+(function(){var c=document.createElement('canvas');c.width=256;c.height=256;var g=c.getContext('2d');g.fillStyle='#e9e2d8';g.fillRect(0,0,256,256);
+ for(var r=0;r<8;r++){for(var i=-1;i<4;i++){var x=i*76+(r%2?38:0);g.fillStyle='hsl('+(10+Math.random()*6)+',55%,'+(36+Math.random()*7)+'%)';g.fillRect(x+3,r*32+3,70,26);}}
+ var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;brick.map=t;brick.color.set('#ffffff');t.repeat.set(4,4);})();
+B(-6000,-4000,-50,fw+3000,sw+1500,0,ground);
+B(0,0,0,fw,300,zb1,brick); B(0,0,0,300,sw,zb1,brick);
+B(fw,-80,0,fw+450,300,zs,stone); B(-30,-30,zb1,fw+450,300,zs,stone); B(-30,-30,zb1,300,sw,zs,stone);
+B(0,0,zs,fw+450,200,zg,glass); B(0,0,zs,200,sw,zg,glass);
+// 전면
+B(560,-5,0,2900,0,2750,wood); B(1300,-10,1100,2700,-8,2400,frame); B(1350,-14,1150,2650,-10,2350,dark);
+B(2900,-5,0,3780,0,2750,wood); B(3000,-10,120,3680,-5,2650,frame); B(3040,-14,160,3640,-10,2610,dark);
+B(560,-600,2520,2900,0,2700,awn); B(650,-700,0,2450,-330,1000,block); B(-150,-150,0,fw+450,0,120,dark);
+// 측면
+B(-5,1100,1000,0,7800,2650,wood); [2780,4450,6130].forEach(function(y){B(-10,y-25,1000,-5,y+25,2650,frame);});
+B(-5,8900,0,0,sw,2650,frame); B(-10,8980,80,-5,sw-80,2570,dark); B(-1100,0,2520,0,sw,2700,awn);
+for(var y=0;y<=sw;y+=150) B(-1520,y,0,-1500,y+15,1050,rail);
+B(-1530,0,1030,-1490,sw,1060,rail);
+// 원형 간판
+var sign=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.15,64),[M('#8e5a6c'),M('#fbfbf9'),M('#fbfbf9')]);
+sign.rotation.x=Math.PI/2; sign.position.set(1.73*5000/4200,3.60,0.02+0.075); scene.add(sign);
+// 실측(전면 5m, 측면 12m): 기존 외관을 늘리고 사이딩은 실제 길이로
+BASE.scale.set(5000/fw,1,12000/sw); fw=5000; sw=12000; TARGET=scene;
+
+// ---- 사이딩 텍스처 ----
+function noise(g,w,h,base,amt,n){var c=new THREE.Color(base);for(var i=0;i<n;i++){var k=(Math.random()-.5)*amt;g.fillStyle='rgba('+(k>0?'255,255,255,':'0,0,0,')+Math.abs(k)+')';g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2);}}
+function shade(hex,f){var c=new THREE.Color(hex);c.multiplyScalar(f);return '#'+c.getHexString();}
+// 한 장(380 x 3000) 텍스처, 가로 기준(긴 변 = 캔버스 가로)
+function panelCanvas(pat,hex){
+  var W=1500,H=190,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');
+  g.fillStyle=hex;g.fillRect(0,0,W,H);
+  var cc=new THREE.Color(hex), lum=.3*cc.r+.59*cc.g+.11*cc.b, dk=lum<.3;
+  if(pat==='stucco'){noise(g,W,H,hex,.10,26000);}
+  if(pat==='spandrel'){noise(g,W,H,hex,.05,8000);[H/3,2*H/3].forEach(function(y){g.fillStyle=dk?'rgba(255,255,255,.16)':shade(hex,.72);g.fillRect(0,y-3,W,5);g.fillStyle=dk?'rgba(0,0,0,.5)':shade(hex,1.12);g.fillRect(0,y+2,W,2);});}
+  if(pat==='zinc'){noise(g,W,H,hex,.07,22000);for(var i=0;i<40;i++){g.fillStyle='rgba(255,255,255,'+(Math.random()*.015)+')';g.fillRect(0,Math.random()*H,W,1+Math.random()*3);}
+    return c;}
+  if(pat==='antique'||pat==='stdbrick'){ // 380 판 = 벽돌 5줄, 벽돌 길이 약 240mm, 회색 줄눈
+    var ant=pat==='antique', rh=H/5, bl=120, mort=dk?'#3a3a3a':(lum>.8?'#b9b7b2':'#77746f');
+    g.fillStyle=mort;g.fillRect(0,0,W,H);
+    for(var r=0;r<5;r++){var x=(r%2?-bl/2:0)-Math.random()*20;while(x<W){var L=bl*(.85+Math.random()*.3);
+      var f=ant?(.78+Math.random()*.4):(.93+Math.random()*.12);g.fillStyle=shade(hex,f);g.fillRect(x+3,r*rh+3,L-3,rh-4);
+      if(ant){for(var q=0;q<3;q++){if(Math.random()<.45){g.fillStyle='rgba(235,220,205,'+(.15+Math.random()*.25)+')';g.fillRect(x+3+Math.random()*L*.7,r*rh+3+Math.random()*rh*.5,8+Math.random()*30,3+Math.random()*12);}}}
+      x+=L;}}
+    noise(g,W,H,hex,ant?.18:.10,ant?30000:20000);}
+  if(pat==='longstone'){var rows=[0,H/2,H];for(var r=0;r<2;r++){var x=-(Math.random()*200);while(x<W){var L=180+Math.random()*320;g.fillStyle=shade(hex,.9+Math.random()*.2);g.fillRect(x+2,rows[r]+2,L-4,H/2-4);x+=L;}}noise(g,W,H,hex,.08,15000);}
+  // 판 이음(위 그림자, 아래 하이라이트)
+  if(pat==='antique'||pat==='stdbrick'){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,0,W,3);return c;}
+  g.fillStyle=dk?'rgba(255,255,255,.34)':'rgba(0,0,0,.5)';g.fillRect(0,0,W,9);g.fillStyle=dk?'rgba(0,0,0,.6)':'rgba(255,255,255,.3)';g.fillRect(0,H-4,W,4);
+  return c;
+}
+var sidingMeshes=[];
+function clearSiding(){sidingMeshes.forEach(function(m){scene.remove(m);m.geometry.dispose();(Array.isArray(m.material)?m.material:[m.material]).forEach(function(x){if(x.map)x.map.dispose();x.dispose();});});sidingMeshes=[];}
+function addS(m){scene.add(m);sidingMeshes.push(m);return m;}
+function buildSiding(){
+  clearSiding();
+  var P=PATTERNS[state.pat], col=P.colors[state.color], hex=col[2];
+  var cv=panelCanvas(state.pat,hex);
+  var ZN=state.pat==='zinc', vert=ZN||state.orient==='v';
+  var h = 1520, zTop=zb1, zBot=zTop-h;
+  // 두 면: 전면(가로 길이 fw), 측면(sw)
+  [['front',fw],['side',sw]].forEach(function(f){
+    var len=f[1]/1000, hh=h/1000;
+    var tex=new THREE.CanvasTexture(cv); tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.anisotropy=8;
+    if(!vert){ tex.repeat.set(len/3, hh/0.38); }
+    else { tex.center.set(.5,.5); tex.rotation=Math.PI/2; tex.repeat.set(len/(ZN?0.455:0.38), hh/3); }
+    var mat=new THREE.MeshStandardMaterial({map:tex,roughness:.7,metalness:.05});
+    var geo=new THREE.PlaneGeometry(len,hh);
+    var mesh=new THREE.Mesh(geo,mat);
+    if(f[0]==='front'){mesh.position.set(len/2,(zBot+h/2)/1000,0.021);}
+    else{mesh.rotation.y=-Math.PI/2; mesh.position.set(-0.021,(zBot+h/2)/1000,-len/2);}
+    addS(mesh);
+    // 판 두께(뒤 채움)
+    var back = f[0]==='front'? B(0,-20,zBot,fw,0,zTop,M(hex)) : B(-20,0,zBot,0,sw,zTop,M(hex));
+    sidingMeshes.push(back);
+    // 리얼징크: 455 간격 돌출 이음(입체)
+    if(ZN){ var sm=M(shade(hex,.8),{roughness:.5,metalness:.3});
+      for(var p=455;p<f[1];p+=455){ var zj = f[0]==='front'? B(p-8,-34,zBot,p+8,-20,zTop,sm) : B(-34,p-8,zBot,-20,p+8,zTop,sm); sidingMeshes.push(zj);} }
+    // 가로 시공 3m 이음 조이너
+    if(!vert){
+      var pts = f[0]==='front'? [3000] : [3000,6000,9000];
+      pts.forEach(function(p){ var j = f[0]==='front'? B(p-14,-30,zBot,p+14,-20,zTop,trim) : B(-30,p-14,zBot,-20,p+14,zTop,trim); sidingMeshes.push(j); });
+    }
+  });
+  // 줄눈 (멀리서도 보이게 실제 선으로)
+  var cc=new THREE.Color(hex), lum=.3*cc.r+.59*cc.g+.11*cc.b;
+  var jm=M(lum<.3?'#5a5b5e':shade(hex,.55));
+  if(vert){
+    var zV=zTop;
+    for(var x=380;x<fw;x+=380) sidingMeshes.push(B(x-5,-27,zBot,x+5,-21,zV,jm));
+    for(var yy=380;yy<sw;yy+=380) sidingMeshes.push(B(-27,yy-5,zBot,-21,yy+5,zV,jm));
+
+  } else {
+    for(var k=1;k<4;k++){var z=zBot+380*k; sidingMeshes.push(B(0,-27,z-5,fw,-21,z+5,jm)); sidingMeshes.push(B(-27,0,z-5,-21,sw,z+5,jm));}
+  }
+  // 부자재: 위 J채널, 아래 (가로=스타터, 세로=J채널), 끝 J채널, 아웃코너
+  var bot = vert? 35 : 30;
+  [B(-40,-40,zTop,fw,0,zb1,trim),B(-40,-40,zTop,0,sw,zb1,trim),
+   B(-40,-40,zBot-bot,fw,0,zBot,trim),B(-40,-40,zBot-bot,0,sw,zBot,trim),
+   B(fw-35,-40,zBot-bot,fw,0,zb1,trim),B(-40,sw-35,zBot-bot,0,sw,zb1,trim),
+   B(-45,-45,zBot-bot,0,0,zb1,trim)].forEach(function(m){sidingMeshes.push(m);});
+  // 사이딩 아래 남는 벽 (철거 후 바탕 노출 방지 표시용 = 기존 벽색)
+  drawMat();
+  document.getElementById('tag').textContent=(ZN?(SHOW?'징크 · 판 455 세로 이음':'징크'):vert?'세로 시공':'가로 시공')+' · '+P.name+' '+col[0]+(SHOW?' ('+col[1]+')':'');
+  var cells=document.querySelectorAll('#cmp tr'); cells.forEach(function(tr){var t=tr.children; if(t.length===3){t[1].className=vert?'':'on'; t[2].className=vert?'on':'';}});
+}
+
+
+// ---- mg용 자재 목록 (#detail) ----
+var DW='https://daelimwood.com/product/';
+var MI={
+ panel:['메탈사이딩 스타코 시리즈','16 × 380 × 3000 · 1.14㎡/장 · 8장/박스','https://daelimwood.com/web/product/big/202411/068e0fe5ec43710c087783e89da58300.jpg',DW+'%EB%A9%94%ED%83%88%EC%82%AC%EC%9D%B4%EB%94%A9-%EC%8A%A4%ED%83%80%EC%BD%94-%EC%8B%9C%EB%A6%AC%EC%A6%88-8%EC%9E%A5box/7538/category/433/display/1/','대림우드',162000,'박스'],
+ starter:['스타터','8 × 35 × 3000 · 맨 아랫줄 받침','https://daelimwood.com/web/product/big/202610/40eca6155c988060c47ce226bc06786f.jpg',DW+'%EB%A9%94%ED%83%88%EC%82%AC%EC%9D%B4%EB%94%A9-%EC%8A%A4%ED%83%80%ED%84%B0-8x35x3000mm-%EC%99%B8%EB%B2%BD-%ED%95%98%EB%B6%80-%EB%A7%88%EA%B0%90-%EB%B6%80%EC%9E%90%EC%9E%AC/3954/category/433/display/1/','대림우드',8000,'본'],
+ j:['J채널 (화이트)','35 × 50 × 3000 · 절단면 덮기','https://daelimwood.com/web/product/big/202610/da97a75a8f164dad852ff86d754eba0c.jpg',DW+'%EB%A9%94%ED%83%88%EC%82%AC%EC%9D%B4%EB%94%A9-%EB%B6%80%EC%9E%90%EC%9E%AC-j%EC%B1%84%EB%84%90/3955/category/433/display/1/','대림우드',22000,'본'],
+ corner:['아웃코너 (화이트)','40 × 40 × 3000 · 모서리','https://daelimwood.com/web/product/big/202610/89b61bc1e939c10d32850eceae94e6ac.jpg',DW+'%EB%A9%94%ED%83%88%EC%82%AC%EC%9D%B4%EB%94%A9-%EB%B6%80%EC%9E%90%EC%9E%AC-%EC%95%84%EC%9B%83%EC%BD%94%EB%84%88/3956/category/433/display/1/','대림우드',32000,'본'],
+ joiner:['아이조이너 결합형 (화이트)','27 × 40 × 3000 · 3m 판 이음','https://daelimwood.com/web/product/big/202610/2479976249820c41a1142f898285de33.jpg',DW+'%EB%A9%94%ED%83%88%EC%82%AC%EC%9D%B4%EB%94%A9-%EC%95%84%EC%9D%B4%EC%A1%B0%EC%9D%B4%EB%84%88%EA%B2%B0%ED%95%A9%ED%98%95/3958/category/433/display/1/','대림우드',15400,'본'],
+ panelA:['메탈사이딩 앤틱브릭 시리즈 (빈티지 레드·베이지·그레이)','16 × 380 × 3000 · 1.14㎡/장 · 8장/박스 · 3색 인쇄+링클 마감 · 색상 선택','https://daelimwood.com/web/product/big/202406/a809f3061ad8f1288b10f4bd78846139.jpg',DW+'%EB%A9%94%ED%83%88%EC%82%AC%EC%9D%B4%EB%94%A9-%EC%95%A4%ED%8B%B1%EB%B8%8C%EB%A6%AD-%EC%8B%9C%EB%A6%AC%EC%A6%88-16x380x3000mm-8%EC%9E%A5box/7123/','대림우드',178000,'박스'],
+ panelB:['메탈사이딩 스탠다드브릭 시리즈 (오렌지·화이트·그레이)','16 × 380 × 3000 · 1.14㎡/장 · 8장/박스 · 색상 선택','https://daelimwood.com/web/product/big/202411/a3ebfd4f6ea4fd1f451a9403e8d5b4c5.jpg',DW+'%EB%A9%94%ED%83%88%EC%82%AC%EC%9D%B4%EB%94%A9-%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%EB%B8%8C%EB%A6%AD-%EC%8B%9C%EB%A6%AC%EC%A6%88-8%EC%9E%A5box/7541/','대림우드',162000,'박스'],
+ zn:['리얼징크 0.5T (m당, 색상 11가지)','폭 455 기준 세로 판 1.52m × 38장(전면 11 + 측면 27) · 재단길이 주문 · 유효폭은 업체 확인','https://ecimg.cafe24img.com/pg37b94756263050/hnmt77/web/product/big/20260713/42f0582e15502cbb4bbd3d48b56f4aac.jpg','https://hnmt.co.kr/product/detail.html?product_no=16','HN METALLIC',11000,'m'],
+ znStart:['스타터 3M','징크 하단 걸이 · 17m','https://ecimg.cafe24img.com/pg37b94756263050/hnmt77/web/product/big/20241213/35cb0e61a286d776eaa03779ba4a19b2.jpg','https://hnmt.co.kr/product/detail.html?product_no=66','HN METALLIC',11000,'본'],
+ znTop:['끝단끼움마감 3M','상단(화강석 띠 밑) 마감 · 17m','https://ecimg.cafe24img.com/pg37b94756263050/hnmt77/web/product/big/20240510/576321627b47af1d200ff45ba8f01a21.jpg','https://hnmt.co.kr/product/detail.html?product_no=64','HN METALLIC',12100,'본'],
+ znCorner:['끼워치기용 밖코너 3M','전면·측면 모서리 1곳','https://ecimg.cafe24img.com/pg37b94756263050/hnmt77/web/product/big/20240805/d0ffb188ff54aaf48f6e4211e0d915ec.jpg','https://hnmt.co.kr/product/detail.html?product_no=58','HN METALLIC',24200,'본'],
+ znClip:['돌출고정클립','징크판 고정 · 판당 4개 × 38장','https://ecimg.cafe24img.com/pg37b94756263050/hnmt77/web/product/big/20230324/e153f934d8c9ffb6efd24208a0be9c78.jpg','https://hnmt.co.kr/product/detail.html?product_no=67','HN METALLIC',330,'개'],
+ pipe:['아연각관 40×40 1.4T 6m (하지)','가로 3줄 51m + 세로 @600 30본×1.52m + 간판 보강 → 약 99m','https://bidnbee.com/data/item/1679623480/6rCB6rSA_1.4T_7I2464Sk7J28.jpg','https://bidnbee.com/shop/1679623480','비드앤비',16300,'본'],
+ sil:['KCC 변성실리콘 MS1000','이음·화강석 밑·볼트 구멍 방수','https://shop-phinf.pstatic.net/20260602_40/1780385277940VhvCU_JPEG/2907307975742063_1278551654.jpg?type=o1000','https://smartstore.naver.com/kdongcnc/products/7722106267','극동씨앤씨',3900,'개'],
+ panelK:['메탈사이딩 스타코 & 마블스톤 (네이버)','16 × 380 × 3000 · 강판 0.3T · 1.14㎡/장 · 8장/박스 · 색상 선택 가능 · 중국 OEM','https://shop-phinf.pstatic.net/20260706_60/1783312909143Ehf9m_JPEG/7685392335323070_1279181071.jpg?type=o1000','https://smartstore.naver.com/k-industry/products/8566188441','케이패널 스마트스토어',140800,'박스'],
+ anchor:['칼블럭 + 접시피스 M6×30','Ø6 · 50개/세트 · 약 290개(@400)','https://shop-phinf.pstatic.net/20260606_40/1780714061751I9YSW_PNG/56939035620265024_1843227930.png?type=o1000','https://smartstore.naver.com/ijbort/products/13624329889','앙카팩토리',2000,'세트']
+};
+var SUP='dw';
+var MQZ=[['zn',58],['znStart',6],['znTop',6],['znCorner',1],['znClip',152],['pipe',17],['sil',12],['anchor',6]];
+var MQ={h:[['panel',3],['starter',6],['j',8],['corner',1],['joiner',4],['sil',12],['anchor',6]],
+        v:[['panel',3],['j',14],['corner',1],['sil',12],['anchor',6]]};
+function drawMat(){var el=document.getElementById('mat'); if(!el)return; var k=state.orient,t=0,h;
+ if(state.pat==='zinc'){h='<h3>자재 · 구매처 (리얼징크 처음 안, 각관 하지 + 세로 이음, 전면 5m · 측면 12m · 높이 1.52m)</h3>';
+  MQZ.forEach(function(q){var it=MI[q[0]],a=it[5]*q[1];t+=a;h+='<div class="mi"><img src="'+it[2]+'" alt=""><div><b>'+it[0]+'</b><div class="sp">'+it[1]+'</div><a href="'+it[3]+'" target="_blank" rel="noopener">'+it[4]+' 상품 보기 ↗</a></div><div class="am">'+a.toLocaleString('ko-KR')+'원<small>'+it[5].toLocaleString('ko-KR')+' × '+q[1]+it[6]+'</small></div></div>';});
+  h+='<div class="mtot"><span>합계 (VAT 포함, 배송비 별도)</span><span>'+t.toLocaleString('ko-KR')+'원</span></div>';
+  h+='<div class="note" style="display:block">11/17 처음 안(리얼징크 절곡 + 아연각관 하지). 하지 작업 때문에 사이딩으로 바꿨던 안이라 비교용으로 다시 넣음. 같은 1.52m 기준이고, 징크는 판 길이 제약이 없어 1.6m 전체로 올려도 됨(판 +3m 정도). 판 폭 455는 징크원 기준이라 HN METALLIC 유효폭은 주문 전 확인. 각관은 용달 착불(업체별 10~20만), 하지 용접·피스 작업 인건비는 별도. HN METALLIC 가격은 부가세 포함 표기.</div>';
+  el.innerHTML=h; return;}
+ h='<h3>자재 · 구매처 ('+(k==='h'?'가로 시공':'세로 최적안')+', 전면 5m · 측면 12m · 높이 1.52m)</h3>';
+ var PP=PRICE[state.pat], PN=PATTERNS[state.pat].name;
+ h+='<div class="row"><span class="lbl">사이딩</span><div class="seg" id="sup"><button data-v="dw"'+(SUP==='dw'?' class="on"':'')+'>대림우드 '+PP.dw.toLocaleString('ko-KR')+'</button><button data-v="kp"'+(SUP==='kp'?' class="on"':'')+'>네이버 케이패널 '+PP.kp.toLocaleString('ko-KR')+'</button></div></div>';
+ function panelItem(){if(SUP==='kp'){var b=MI.panelK.slice();b[0]='메탈사이딩 '+PN+' (네이버)';b[5]=PP.kp;return b;}
+   if(state.pat==='antique')return MI.panelA; if(state.pat==='stdbrick')return MI.panelB; return MI.panel;}
+ MQ[k].forEach(function(q){var it=q[0]==='panel'?panelItem():MI[q[0]],a=it[5]*q[1];t+=a;h+='<div class="mi"><img src="'+it[2]+'" alt=""><div><b>'+it[0]+'</b><div class="sp">'+it[1]+'</div><a href="'+it[3]+'" target="_blank" rel="noopener">'+it[4]+' 상품 보기 ↗</a></div><div class="am">'+a.toLocaleString('ko-KR')+'원<small>'+it[5].toLocaleString('ko-KR')+' × '+q[1]+it[6]+'</small></div></div>';});
+ h+='<div class="mtot"><span>합계 (VAT 포함, 배송비 별도)</span><span>'+t.toLocaleString('ko-KR')+'원</span></div><div class="note" style="display:block">대림우드 상품은 착불 화물(경기 이천 출고). 스타코는 색상 옵션 없음(흰색), 앤틱 브릭·스탠다드 브릭은 색상 선택 가능. 부자재는 화이트 선택(브릭이면 그레이·블랙도 검토). 문의 대림우드 1544-1660.</div>';
+ h+='<div class="note" style="display:block">사이딩 구매처 비교('+PN+'): 대림우드 3박스 '+(PP.dw*3).toLocaleString('ko-KR')+' / 네이버 케이패널 3박스 '+(PP.kp*3).toLocaleString('ko-KR')+' (차이 '+((PP.dw-PP.kp)*3).toLocaleString('ko-KR')+'). 케이패널 엔틱브릭은 기본가 +8,800 옵션. 판 24장 = 4줄 × 6장, 3박스에 여유 0장(파손 대비 1장 여유 원하면 4박스). 케이패널은 색상 옵션이 있고(화면 색상 버튼과 같은 이름), 부자재 단가는 미공개(010-6460-1994). 구매처를 나누면 착불 화물비가 두 번 나올 수 있음.</div>';
+ el.innerHTML=h;
+ el.querySelectorAll('#sup button').forEach(function(b){b.onclick=function(){SUP=b.dataset.v;drawMat();};});}
+// ---- UI ----
+var patBox=document.getElementById('pattern');
+function catOf(k){return PATTERNS[k].cat||'siding';}
+function drawPats(){patBox.innerHTML='';var c=catOf(state.pat);Object.keys(PATTERNS).forEach(function(k){if(catOf(k)!==c)return;var b=document.createElement('button');b.textContent=PATTERNS[k].name;b.dataset.v=k;if(k===state.pat)b.className='on';patBox.appendChild(b);});
+  document.querySelectorAll('#kind button').forEach(function(x){x.className=x.dataset.v===c?'on':'';});
+  document.getElementById('orientRow').style.display=c==='zinc'?'none':'';}
+var LASTPAT={siding:'stucco',zinc:'zinc'};
+document.getElementById('kind').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.v;if(catOf(state.pat)===c)return;
+  LASTPAT[catOf(state.pat)]=state.pat;state.pat=LASTPAT[c];state.color=0;drawPats();drawColors();buildSiding();});
+drawPats();
+function drawColors(){var box=document.getElementById('colors');box.innerHTML='';PATTERNS[state.pat].colors.forEach(function(c,i){var b=document.createElement('button');if(i===state.color)b.className='on';b.innerHTML='<i style="background:'+c[2]+'"></i><span>'+c[0]+(SHOW?'<br>'+c[1]:'')+'</span>';b.onclick=function(){state.color=i;drawColors();buildSiding();};box.appendChild(b);});}
+function seg(id,key,after){var el=document.getElementById(id);el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state[key]=b.dataset.v;el.querySelectorAll('button').forEach(function(x){x.className=x===b?'on':'';});if(after)after();buildSiding();});}
+seg('orient','orient'); seg('pattern','pat',function(){state.color=0;drawColors();drawMat();});
+var CAMS={iso:[[-17,9.5,16],[2.2,3,-5]],front:[[2.5,3,18],[2.5,3,0]],side:[[-30,3.3,-6],[0,3.3,-6]],corner:[[-2.3,3.4,2.4],[0.4,3.6,-0.4]]};
+function cam(k){var c=CAMS[k];camera.position.set(c[0][0],c[0][1],c[0][2]);controls.target.set(c[1][0],c[1][1],c[1][2]);controls.update();}
+document.querySelectorAll('.cams button').forEach(function(b){b.onclick=function(){cam(b.dataset.cam);};});
+
+function resize(){var w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+drawColors(); buildSiding(); cam('iso'); resize();
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
+
+// ---- 시공 순서 모드 ----
+var lr=new THREE.CSS2DRenderer(); lr.domElement.style.position='absolute'; lr.domElement.style.top='0'; lr.domElement.style.pointerEvents='none'; view.appendChild(lr.domElement);
+var MODE='view', SG=[], SCUR=0, stimer=null, CAMA=null;
+function P(x,y,z){return new THREE.Vector3(x/1000,z/1000,-y/1000);}
+function sgrp(){var g=new THREE.Group();g.visible=false;scene.add(g);return g;}
+function into(g,fn){var keep=TARGET;TARGET=g;fn();TARGET=keep;}
+function lab(g,pos,cls,t,sub){var d=document.createElement('div');d.className='lab '+cls;d.innerHTML='<b>'+t+'</b>'+(sub||'');var o=new THREE.CSS2DObject(d);o.position.copy(pos);o.visible=false;g.add(o);(g.userData.labels=g.userData.labels||[]).push(o);}
+var ACC='#ff7a1a', ACCD='#f2f2ef';
+function accM(){return M(ACC,{metalness:.35,roughness:.45});}
+function scrF(z,x0,x1){var m=M('#d63b3b');for(var x=x0;x<=x1;x+=400)B(x-6,-14,z-6,x+6,0,z+6,m);}
+function scrS(z,y0,y1){var m=M('#d63b3b');for(var y=y0;y<=y1;y+=400)B(-14,y-6,z-6,0,y+6,z+6,m);}
+function rowMat(len,hex){var cv=panelCanvas(state.pat,hex);var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(len/3000,1);return new THREE.MeshStandardMaterial({map:t,roughness:.7});}
+function clearSteps(){SG.forEach(function(s){s.g.forEach(function(g){g.traverse(function(o){if(o.isCSS2DObject&&o.element.parentNode)o.element.parentNode.removeChild(o.element);});scene.remove(g);});});SG=[];}
+function buildSteps(){
+  clearSteps();
+  var hex=PATTERNS[state.pat].colors[state.color][2], zB=2880, zT=4400;
+  var g0=sgrp(), g1=sgrp(), g2=sgrp(), g3=sgrp(), g4=sgrp(), gR=[sgrp(),sgrp(),sgrp()], g7=sgrp(), g8=sgrp(), g9=sgrp();
+  into(g0,function(){var bw=M('#9d9a95',{roughness:.95});B(0,-3,zB-40,fw,0,zT,bw);B(-3,0,zB-40,0,sw,zT,bw);});
+  lab(g0,P(1500,-5,3600),'x','철거 후 바탕 벽','파벽돌·합판 제거');
+  into(g1,function(){var m=accM();B(40,-8,zB-30,fw,0,zB+5,m);B(40,-24,zB-30,fw,-8,zB-24,m);B(-8,40,zB-30,0,sw,zB+5,m);B(-24,40,zB-30,-8,sw,zB-24,m);scrF(zB-12,200,fw);scrS(zB-12,200,sw);});
+  lab(g1,P(600,-10,zB+120),'s','스타터 ↓','맨 아래 수평 받침');
+  into(g2,function(){var m=accM();B(-45,-45,zB-30,40,-20,zT,m);B(-45,-45,zB-30,-20,40,zT,m);});
+  lab(g2,P(-40,-40,3500),'s','아웃코너','모서리 틀');
+  into(g3,function(){var m=accM();B(2980,-27,zB-30,3020,-20,zT,m);B(2997,-27,zB-30,3003,0,zT,m);[3000,6000,9000].forEach(function(y){B(-27,y-20,zB-30,-20,y+20,zT,m);B(-27,y-3,zB-30,0,y+3,zT,m);});});
+  lab(g3,P(3000,-30,3700),'s','아이조이너','3m 판 이음 자리');
+  function row(g,k){into(g,function(){var z0=zB+380*k;B(12,-16,z0,2995,0,z0+380,rowMat(2983,hex));B(3005,-16,z0,fw,0,z0+380,rowMat(fw-3005,hex));
+    [[12,2995],[3005,5995],[6005,8995],[9005,sw]].forEach(function(r){B(-16,r[0],z0,0,r[1],z0+380,rowMat(r[1]-r[0],hex));});
+    var jm=M('#77746e');B(0,-18,z0+376,fw,0,z0+384,jm);B(-18,0,z0+376,0,sw,z0+384,jm);scrF(z0+388,200,fw);scrS(z0+388,200,sw);});}
+  row(g4,0); lab(g4,P(1500,-20,zB+150),'m','사이딩 첫 줄','아래 홈을 스타터 턱에 걸고 위 날개에 피스');
+  row(gR[0],1);row(gR[1],2);row(gR[2],3); lab(gR[2],P(1500,-20,zB+380*3+190),'m','사이딩 2~4줄','아랫줄 혀에 끼우고 고정');
+  into(g7,function(){var m=accM();B(20,-35,zT-35,fw,0,zT,m);B(20,-35,zT-50,fw,-30,zT,m);B(-35,20,zT-35,0,sw,zT,m);B(-35,20,zT-50,-30,sw,zT,m);B(fw-35,-35,zB-30,fw,0,zT,m);B(-35,sw-35,zB-30,0,sw,zT,m);});
+  lab(g7,P(1600,-40,zT-20),'s','J채널','잘린 윗면·벽 끝 덮기');
+  into(g8,function(){var m=M('#2f80ed',{roughness:.3});B(-30,-42,zT-2,fw,-30,zT+10,m);B(-42,-30,zT-2,-30,sw,zT+10,m);B(-50,-50,zB,-42,-42,zT,m);});
+  lab(g8,P(900,-50,zT+20),'w','변성실리콘','화강석 밑·코너 (아래 끝은 막지 않음)');
+  into(g9,function(){var d=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.15,64),[M('#8e5a6c'),M('#fbfbf9'),M('#fbfbf9')]);d.rotation.x=Math.PI/2;d.position.copy(P(2060,-20-75,3600));scene.remove(d);g9.add(d);});
+  lab(g9,P(2060,-120,3050),'x','원형 간판 (간판업체)','볼트는 스페이서 끼워 벽까지');
+  SG=[
+   {c:null,t:'바탕 벽 (철거 후)',k:'x',kt:'준비',g:[g0],d:'기존 파벽돌과 합판을 떼어 낸 벽입니다. 하지(각관) 없이 이 벽에 바로 고정하므로 크게 울퉁불퉁한 곳만 맞춥니다.',m:[['범위','전면 5m · 측면 12m · 높이 1.52m']]},
+   {c:[[-0.9,3.35,2.6],[1.0,2.85,0]],t:'스타터',k:'s',kt:'부자재 ①',g:[g1],d:'맨 아래에 수평으로 먼저 붙이는 받침입니다. 첫 줄 사이딩의 아래 홈이 이 턱에 걸립니다. 여기 수평이 틀어지면 위 줄이 전부 틀어집니다.',m:[['규격','8×35×3000'],['수량','6본']]},
+   {c:[[-1.7,3.9,2.1],[0.0,3.55,0]],t:'아웃코너',k:'s',kt:'부자재 ②',g:[g2],d:'전면과 측면이 만나는 모서리에 세우는 틀입니다. 양쪽 사이딩 끝을 이 안에 넣어 잘린 면을 감춥니다.',m:[['규격','40×40×3000'],['수량','1본']]},
+   {c:[[1.6,3.9,3.4],[3.0,3.5,0]],t:'아이조이너',k:'s',kt:'부자재 ③',g:[g3],d:'판 길이가 3m라 3m마다 이음이 생깁니다. 그 자리에 세로로 세워 두 판의 끝을 양쪽에서 끼웁니다(판 끝 5mm 띄움).',m:[['규격','27×40×3000'],['수량','4본 (전면 3m, 측면 3·6·9m)']]},
+   {c:[[-1.4,3.5,3.4],[1.4,3.0,-0.3]],t:'사이딩 첫 줄',k:'m',kt:'자재 ①',g:[g4],d:'아래 홈을 스타터 턱에 걸고, 양 끝은 아웃코너·조이너 속에 넣은 뒤 위쪽 날개를 피스로 벽에 고정합니다.',m:[['규격','16×380×3000'],['한 줄','17m']]},
+   {c:null,t:'사이딩 2~4줄',k:'m',kt:'자재 ②',g:gR,d:'윗줄 아래 홈을 아랫줄 위 혀에 끼워 앉히고 다시 위 날개를 고정합니다. 피스는 다음 줄에 가려 밖에서 안 보입니다.',m:[['높이','380 × 4줄 = 1.52m (자르지 않음)'],['판','3박스 (24장, 여유 없음)']]},
+   {c:[[-0.9,4.35,2.4],[1.2,4.35,0]],t:'J채널',k:'s',kt:'부자재 ④',g:[g7],d:'맨 윗줄 사이딩의 위 날개와 5m·12m 벽 끝 절단면을 덮는 마감 틀입니다. 화강석 띠 바로 밑에 붙입니다.',m:[['규격','35×50×3000'],['수량','8본 (위 6 + 양 끝 2)']]},
+   {c:[[-1.2,4.4,2.2],[0.6,4.3,0]],t:'실리콘',k:'w',kt:'방수',g:[g8],d:'화강석 띠 밑, 코너, 이음에 변성실리콘을 쏩니다. 맨 아래 스타터 쪽은 물이 빠져야 하니 막지 않습니다.',m:[['수량','12개']]},
+   {c:null,t:'간판 부착',k:'x',kt:'간판업체',g:[g9],d:'간판업체가 원형 간판을 답니다. 사이딩 구멍에 스페이서 파이프를 넣어 폼이 눌리지 않게 하고 볼트는 벽까지 박습니다.',m:[['크기','Ø1m × 150']]}
+  ];
+  var el=document.getElementById('steps');el.innerHTML='';SG.forEach(function(s,i){var b=document.createElement('button');b.textContent=i+'. '+s.t;b.onclick=function(){sstop();sgo(i);};el.appendChild(b);});
+}
+function sgo(i){
+  SCUR=Math.max(0,Math.min(SG.length-1,i));
+  SG.forEach(function(s,k){s.g.forEach(function(g,gi){
+    var vis=k<=SCUR;
+    if(vis&&!g.visible&&k===SCUR){g.visible=true;g.userData.t0=performance.now()+gi*350;g.userData.anim=true;}else{g.visible=vis;if(!g.userData.anim)g.position.set(0,0,0);}
+    (g.userData.labels||[]).forEach(function(o){o.visible=(k===SCUR);});
+    if(s.k==='s')g.traverse(function(o){if(o.isMesh&&o.material&&o.material.color&&(o.userData.acc||o.material.color.getHexString()==='ff7a1a'||o.material.color.getHexString()==='f2f2ef')){o.userData.acc=1;o.material.color.set(k===SCUR?ACC:ACCD);}});
+  });});
+  [].forEach.call(document.getElementById('steps').children,function(b,k){b.className=k===SCUR?'on':(k<SCUR?'done':'');});
+  var cb=document.getElementById('steps').children[SCUR]; if(cb)cb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  var s=SG[SCUR];var kd=document.getElementById('skind');kd.textContent=s.kt;kd.className='kind '+s.k;
+  document.getElementById('sttl').textContent=s.t;document.getElementById('sdesc').textContent=s.d;
+  document.getElementById('smeta').innerHTML=s.m.map(function(x){return '<span>'+x[0]+' <b>'+x[1]+'</b></span>';}).join('');
+  var W=view.clientWidth<500?[[-3.4,4.1,7.2],[1.9,3.55,-1.2]]:[[-2.6,4.1,5.6],[1.9,3.55,-1.2]]; var cc=s.c||W;
+  CAMA={p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3().fromArray(cc[0]),t1:new THREE.Vector3().fromArray(cc[1]),s:performance.now()};
+  document.getElementById('tag').textContent='시공 순서 '+SCUR+'/'+(SG.length-1)+' · '+s.t;
+}
+function sstop(){if(stimer){clearInterval(stimer);stimer=null;document.getElementById('splay').textContent='자동 재생';}}
+document.getElementById('sprev').onclick=function(){sstop();sgo(SCUR-1);};
+document.getElementById('snext').onclick=function(){sstop();sgo(SCUR+1);};
+document.getElementById('splay').onclick=function(){if(stimer){sstop();return;}if(SCUR>=SG.length-1)sgo(0);this.textContent='멈춤';stimer=setInterval(function(){if(SCUR>=SG.length-1){sstop();return;}sgo(SCUR+1);},2600);};
+function setMode(m){
+  MODE=m; document.body.classList.toggle('stepmode',m==='step');
+  document.querySelectorAll('#mode button').forEach(function(b){b.className=b.dataset.v===m?'on':'';});
+  if(m==='step'){
+    if(state.orient!=='h'){state.orient='h';document.querySelectorAll('#orient button').forEach(function(x){x.className=x.dataset.v==='h'?'on':'';});}
+    buildSiding(); sidingMeshes.forEach(function(o){o.visible=false;}); sign.visible=false;
+    buildSteps(); sgo(SCUR||0);
+    var mob=view.clientWidth<500; camera.position.set(mob?-3.4:-2.6,4.1,mob?7.2:5.6); controls.target.set(1.9,3.55,-1.2); controls.update();
+  } else {
+    sstop(); clearSteps(); sidingMeshes.forEach(function(o){o.visible=true;}); sign.visible=true; buildSiding(); cam('iso');
+  }
+  resize();
+}
+document.querySelectorAll('#mode button').forEach(function(b){b.onclick=function(){setMode(b.dataset.v);};});
+var _bs=buildSiding; buildSiding=function(){_bs(); if(MODE==='step'){sidingMeshes.forEach(function(o){o.visible=false;}); var c=SCUR; buildSteps(); sgo(c);} };
+var _rs=resize; resize=function(){_rs(); lr.setSize(view.clientWidth,view.clientHeight);};
+window.addEventListener('resize',resize);
+(function sloop(){requestAnimationFrame(sloop);
+  SG.forEach(function(s){s.g.forEach(function(g){if(g.userData.anim){var t=(performance.now()-g.userData.t0)/600;if(t<0)g.position.set(-.6,.25,.6);else if(t<1){var e=1-Math.pow(1-t,3);g.position.set(-.6*(1-e),.25*(1-e),.6*(1-e));}else{g.position.set(0,0,0);g.userData.anim=false;}}});});
+  if(CAMA){var u=Math.min(1,(performance.now()-CAMA.s)/900),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;camera.position.lerpVectors(CAMA.p0,CAMA.p1,e);controls.target.lerpVectors(CAMA.t0,CAMA.t1,e);if(u>=1)CAMA=null;}
+  lr.render(scene,camera);})();
+if(/steps/.test(location.hash)) setMode('step');
+resize();
+
+if(/detail/.test(location.hash))document.body.classList.add('show');
+window.SIGN_PAGE={version:'v7.0',patterns:Object.keys(PATTERNS).length};
+</script>
+</body>
+</html>
