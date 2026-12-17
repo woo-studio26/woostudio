@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>신서그린빌 24평 도배·장판 시안 | 우스튜디오</title>
+<style>
+:root{--ink:#1d1d1b;--sub:#6b6b66;--line:#e4e2dc;--bg:#f6f5f1;--acc:#2f4a3a}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+header{padding:22px 20px 10px;max-width:1100px;margin:auto}
+header .brand{font-size:12px;letter-spacing:.18em;color:var(--sub)}
+header h1{margin:6px 0 4px;font-size:24px;letter-spacing:-.02em}
+header p{margin:0;color:var(--sub);font-size:14px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px 40px}
+#viewer{position:relative;height:62vh;min-height:420px;border-radius:14px;overflow:hidden;background:#e9e7e1;border:1px solid var(--line)}
+#viewer canvas{display:block}
+.lbl{font-size:12px;font-weight:600;color:#333;background:rgba(255,255,255,.85);padding:2px 7px;border-radius:9px;white-space:nowrap;pointer-events:none;text-align:center;line-height:1.25}
+.lbl small{display:block;font-weight:400;color:#777;font-size:10px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:11px;color:#555;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:8px}
+.topbtn{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.topbtn button{border:1px solid #ccc;background:#fff;border-radius:18px;padding:6px 11px;font-size:12px;cursor:pointer}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 26px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h3{margin:0 0 8px;font-size:13px;color:var(--sub);font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;border:1px solid #d6d3cc;background:#fff;border-radius:9px;padding:8px 6px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:54px;border:0;background:none;padding:0;cursor:pointer;font-size:10.5px;color:#444;text-align:center}
+.sw button i{display:block;width:54px;height:54px;border-radius:10px;border:2px solid #ddd;background-size:cover;margin-bottom:3px}
+.sw button.on i{border-color:var(--acc);box-shadow:0 0 0 2px rgba(47,74,58,.25)}
+h2{font-size:18px;margin:30px 0 12px;letter-spacing:-.01em}
+.scope{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);font-size:14px}
+.scope th,.scope td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.scope th{background:#faf9f6;font-weight:600;font-size:13px;color:var(--sub)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{height:150px;background-size:cover;background-position:center}
+.card .body{padding:14px 16px}
+.card .tag{font-size:11px;color:var(--acc);font-weight:700;letter-spacing:.06em}
+.card h4{margin:4px 0 10px;font-size:17px}
+.card dl{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;margin:0;font-size:13.5px}
+.card dt{color:var(--sub)}.card dd{margin:0}
+.note{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.6}
+footer{margin-top:34px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.7}
+.detail{display:none}
+body.showdetail .detail{display:block}
+body.showdetail table.detail{display:table}
+.detail{background:#fffbea;border:1px dashed #d8c87a;border-radius:12px;padding:14px 16px;margin-top:22px;font-size:13px;line-height:1.6}
+.detail table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12.5px;background:#fff}
+.detail td,.detail th{border:1px solid #e5dfc2;padding:5px 7px;text-align:left}
+.detail a{color:#2a5db0}
+@media(max-width:600px){header h1{font-size:20px}#viewer{height:56vh}}
+</style></head>
+<body>
+<header>
+ <div class="brand">WOO STUDIO · 우스튜디오</div>
+ <h1>신서그린빌 24평 도배·장판 시안</h1>
+ <p>손가락으로 돌려 보고, 벽지·장판 색을 바꿔 보세요. 방 이름을 누르면 방 안으로 들어갑니다.</p>
+</header>
+<div class="wrap">
+ <div id="viewer">
+  <div class="topbtn">
+   <button id="bHome">전체 보기</button>
+   <button id="bTop">위에서 보기</button>
+   <button id="bCeil">천장 닫기</button>
+  </div>
+  <div class="hint" id="hint">드래그: 회전 · 두 손가락/휠: 확대 · 우클릭/두 손가락 끌기: 이동</div>
+ </div>
+
+ <div class="panel">
+  <div class="box"><h3>평면</h3><div class="seg" id="segType">
+   <button data-v="base" class="on">기존형</button><button data-v="ext">발코니 확장형</button></div>
+   <div class="note" style="margin-top:8px">확장형: 거실·작은방(침실2) 발코니를 실내로 넣은 평면</div></div>
+  <div class="box"><h3>벽지 (벽 전체 + 거실·주방 천장)</h3><div class="sw" id="swWall"></div></div>
+  <div class="box"><h3>장판 색 (예시)</h3><div class="sw" id="swFloor"></div>
+   <div class="note" style="margin-top:6px">실제 무늬는 샘플북에서 고릅니다.</div></div>
+  <div class="box"><h3>방 안으로 들어가 보기</h3><div class="seg" id="segRoom"></div></div>
+ </div>
+
+ <h2>공사 범위</h2>
+ <table class="scope">
+  <tr><th style="width:22%">공사</th><th>들어가는 곳</th><th style="width:30%">자재</th></tr>
+  <tr><td><b>도배 (벽)</b></td><td>거실·주방·현관·방 3개 벽 전체</td><td>LX 디아망 (회벽 패턴)</td></tr>
+  <tr><td><b>도배 (천장)</b></td><td>거실·주방·통로 천장</td><td>LX 디아망 (벽과 같은 벽지)</td></tr>
+  <tr><td><b>천장지</b></td><td>안방·침실1·침실2 천장</td><td>LX 천장지 (펄슈가)</td></tr>
+  <tr><td><b>장판</b></td><td>거실·주방·방 3개 바닥 <span style="color:#888">(현관·욕실·발코니 제외)</span></td><td>KCC 숲 옥 2.2mm</td></tr>
+  <tr><td><b>걸레받이</b></td><td>장판 들어가는 곳 벽 아래</td><td>현장 확인 후 결정</td></tr>
+ </table>
+
+ <h2>자재 스펙</h2>
+ <div class="cards">
+  <div class="card"><div class="img" id="imgWall"></div><div class="body">
+   <div class="tag">벽지 · 벽 + 거실 천장</div><h4>LX Z:IN 디아망 · 회벽</h4>
+   <dl><dt>선택 색</dt><dd id="wallName">-</dd>
+   <dt>규격</dt><dd>폭 106cm × 길이 15.6m (1롤 약 5평)</dd>
+   <dt>종류</dt><dd>프리미엄 실크벽지 (LX 최상위 라인)</dd>
+   <dt>구조</dt><dd>딥엠보 무늬층 + 수성잉크 인쇄층 + 발포 수지층 + 종이층</dd>
+   <dt>특징</dt><dd>일반 실크보다 두꺼워 벽면 요철을 잘 가림, 깊은 회벽 무늬, 단단한 표면이라 생활 스크래치에 강함</dd></dl>
+  </div></div>
+  <div class="card"><div class="img" style="background-image:url(img/h8190-01.jpg)"></div><div class="body">
+   <div class="tag">천장지 · 방 3개 천장</div><h4>LX Z:IN 실크벽지 베스트 · 펄슈가(천장지)</h4>
+   <dl><dt>색</dt><dd>화이트 (은은한 펄)</dd>
+   <dt>규격</dt><dd>폭 106cm × 길이 31.2m (1롤 약 10평)</dd>
+   <dt>종류</dt><dd>천장 전용 실크벽지 (PVC 코팅)</dd>
+   <dt>특징</dt><dd>천장용 넓은 롤이라 이음이 적고, 밝은 흰색으로 방을 환하게</dd></dl>
+  </div></div>
+  <div class="card"><div class="img" id="imgFloor"></div><div class="body">
+   <div class="tag">장판 · 거실·주방·방</div><h4>KCC글라스 숲 옥 2.2T</h4>
+   <dl><dt>선택 색</dt><dd id="floorName">-</dd>
+   <dt>두께</dt><dd>2.2mm</dd>
+   <dt>규격</dt><dd>폭 1,830mm × 길이 30m 롤</dd>
+   <dt>특징</dt><dd>친환경 소재, 표면 UV 코팅으로 오염·긁힘에 강함. 아파트 주거용 표준 두께</dd></dl>
+  </div></div>
+ </div>
+ <p class="note">※ 화면 색은 모니터마다 달라 보입니다. 시공 전 실물 샘플로 색을 함께 확인합니다.<br>
+ ※ 단지 도면 기준으로 만든 시안이며, 방 크기·천장 높이는 현장 실측 뒤 확정합니다.</p>
+
+ <footer><b>우스튜디오</b> · 대구 도배·장판·집수리<br>문의 0507-1417-7558</footer>
+
+ <div class="detail" id="detailBox">
+  <b>mg 확인용 (#detail 에서만 보임)</b>
+  <div id="detailQty"></div>
+  <p><b>가정·확인 필요</b>: 두리도형건축사 확장 행위허가 도면(카페 dooridohyung/254, A-000) 비율 판독 ±150mm. 천장고 2300·욕실 2200·벽 180은 가정. 거실 앞 곡선 돌출창 생략. 이 도면은 욕실 1개 → 84B(욕실 2개)와 다른 세대일 수 있음, 현장 세대 확인 필요. 걸레받이 규격 미정.</p>
+  <p><b>자재 출처</b>: 디아망 PR002 규격 106cm×15.6m <a href="https://www.lxzin.com/zin/product/100709" target="_blank">LX 지인 PR002-10</a> · 천장지 H8190-01 106cm×31.2m <a href="https://www.lxzin.com/zin/product/101403" target="_blank">LX 지인 H8190-01</a> · 숲 옥 2.2T 1,830×30m <a href="https://www.handman.co.kr/dfloor/html/handman/brand_kccglass.html" target="_blank">핸드맨</a>, <a href="https://zzro.kr/blog-65" target="_blank">자재로 블로그</a>. 장판 색 3개는 예시 텍스처(실제 품번 아님).</p>
+  <p><b>참고 단가</b>: 디아망 1롤 68,200원(부가세 포함, 자재로 서울 기준, <a href="https://zzro.io/c/WP/LX/S01/%EB%B2%BD%EC%A7%80-lx-%EA%B3%A0%EA%B8%89%EC%8B%A4%ED%81%AC-%EB%94%94%EC%95%84%EB%A7%9D" target="_blank">링크</a>) · 천장지 58,800원/롤(다나와 10/26 스냅샷, 현재가 미확인) · 숲 옥 소비자가 평당 약 28,000~34,000원(자재로 블로그 2025 기준, 시공 포함 여부 미확인).</p>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script>
+window.SINSEO={version:"1217-2030"};
+const PLANS={"base": {"type": "신서그린빌 24평대 (전용 약 59.9) 기존형(비확장)", "height": 2300, "wall_t": 180, "finishes": {"floor": "FL-05 장판", "wall": "WL-01 디아망 벽", "ceiling": "CL-04 디아망 천장", "skirting": "SK-02 걸레받이"}, "outer_c": [[0, 0], [8250, 0], [8250, 10500], [6300, 10500], [6300, 10950], [2640, 10950], [2640, 9950], [0, 9950]], "rooms": [{"name": "발코니1", "c": [[0, 0], [8250, 0], [8250, 1200], [4140, 1200], [4140, 1600], [0, 1600]], "skirting": false, "finish": {"floor": "FL-03 발코니 타일", "wall": "WL-03 발코니 도장", "ceiling": "CL-03 발코니 도장"}}, {"name": "거실·주방", "c": [[0, 1600], [4140, 1600], [4140, 4680], [5340, 4680], [5340, 9600], [2640, 9600], [2640, 5860], [1100, 5860], [1100, 4500], [0, 4500]]}, {"name": "현관", "c": [0, 4500, 1100, 5860], "skirting": false, "ceiling": false, "finish": {"floor": "FL-04 현관 타일", "wall": "WL-01 디아망 벽"}}, {"name": "안방", "c": [4140, 1200, 8250, 4680], "finish": {"ceiling": "CL-01 천장지"}}, {"name": "욕실", "c": [5340, 4680, 7900, 6260], "height": 2200, "skirting": false, "finish": {"floor": "FL-02 욕실 바닥타일", "wall": "WL-02 욕실 벽타일", "ceiling": "CL-02 욕실 천장재"}}, {"name": "침실1", "c": [5340, 6260, 8250, 9100], "finish": {"ceiling": "CL-01 천장지"}}, {"name": "침실2", "c": [0, 5860, 2640, 8450], "finish": {"ceiling": "CL-01 천장지"}}, {"name": "발코니2", "c": [0, 8450, 2640, 9950], "skirting": false, "finish": {"floor": "FL-03 발코니 타일", "wall": "WL-03 발코니 도장", "ceiling": "CL-03 발코니 도장"}}, {"name": "다용도실", "c": [3150, 9600, 5340, 10950], "skirting": false, "finish": {"floor": "FL-03 발코니 타일", "wall": "WL-03 발코니 도장", "ceiling": "CL-03 발코니 도장"}}, {"name": "발코니3", "c": [[5340, 9100], [8250, 9100], [8250, 10500], [6300, 10500], [6300, 10950], [5340, 10950]], "skirting": false, "finish": {"floor": "FL-03 발코니 타일", "wall": "WL-03 발코니 도장", "ceiling": "CL-03 발코니 도장"}}], "doors": [{"cx": 0, "from": 4750, "to": 5650, "room": "현관", "tag": "DR-04 현관문 900x2100"}, {"cx": 1100, "from": 4600, "to": 5770, "leaf": false}, {"cy": 4500, "from": 100, "to": 1010, "leaf": false}, {"cy": 5860, "from": 1650, "to": 2450, "room": "침실2", "tag": "DR-01 방문 900x2100"}, {"cy": 4680, "from": 4250, "to": 5050, "room": "안방", "tag": "DR-01 방문 900x2100"}, {"cx": 5340, "from": 4850, "to": 5550, "room": "욕실", "tag": "DR-02 욕실문 700x2000", "h": 2000}, {"cx": 5340, "from": 6400, "to": 7200, "room": "침실1", "tag": "DR-01 방문 900x2100"}, {"cy": 9600, "from": 4450, "to": 5150, "room": "다용도실", "tag": "DR-03 다용도문 700x2100"}, {"cy": 9100, "from": 6000, "to": 7500, "room": "발코니3", "tag": "DR-05 발코니 미닫이 1500x2100"}, {"cy": 1600, "from": 200, "to": 3950, "room": "발코니1", "tag": "DR-06 거실 발코니창 3750x2100"}], "windows": [{"cy": 1200, "from": 4700, "to": 7300, "sill": 600, "h": 1500, "tag": "WN-02 방 창"}, {"cy": 8450, "from": 200, "to": 2450, "sill": 600, "h": 1500, "tag": "WN-02 방 창"}, {"cy": 9600, "from": 3500, "to": 4300, "sill": 1000, "h": 900, "tag": "WN-04 주방 창"}, {"cy": 0, "from": 200, "to": 8050, "sill": 900, "h": 1300, "tag": "WN-03 발코니 창"}, {"cx": 0, "from": 8550, "to": 9850, "sill": 900, "h": 1300, "tag": "WN-03 발코니 창"}, {"cx": 8250, "from": 9200, "to": 10400, "sill": 900, "h": 1300, "tag": "WN-03 발코니 창"}]}, "ext": {"type": "신서그린빌 24평대 확장형(거실·침실2 발코니 확장, 행위허가 도면 A-000 변경후 기준)", "height": 2300, "wall_t": 180, "finishes": {"floor": "FL-05 장판", "wall": "WL-01 디아망 벽", "ceiling": "CL-04 디아망 천장", "skirting": "SK-02 걸레받이"}, "outer_c": [[0, 0], [8250, 0], [8250, 10500], [6300, 10500], [6300, 10950], [2640, 10950], [2640, 9950], [0, 9950]], "rooms": [{"name": "발코니1", "c": [4140, 0, 8250, 1200], "skirting": false, "finish": {"floor": "FL-03 발코니 타일", "wall": "WL-03 발코니 도장", "ceiling": "CL-03 발코니 도장"}}, {"name": "거실·주방", "c": [[0, 0], [4140, 0], [4140, 4680], [5340, 4680], [5340, 9600], [2640, 9600], [2640, 5860], [1100, 5860], [1100, 4500], [0, 4500]]}, {"name": "현관", "c": [0, 4500, 1100, 5860], "skirting": false, "ceiling": false, "finish": {"floor": "FL-04 현관 타일", "wall": "WL-01 디아망 벽"}}, {"name": "안방", "c": [4140, 1200, 8250, 4680], "finish": {"ceiling": "CL-01 천장지"}}, {"name": "욕실", "c": [5340, 4680, 7900, 6260], "height": 2200, "skirting": false, "finish": {"floor": "FL-02 욕실 바닥타일", "wall": "WL-02 욕실 벽타일", "ceiling": "CL-02 욕실 천장재"}}, {"name": "침실1", "c": [5340, 6260, 8250, 9100], "finish": {"ceiling": "CL-01 천장지"}}, {"name": "침실2", "c": [0, 5860, 2640, 9950], "finish": {"ceiling": "CL-01 천장지"}}, {"name": "다용도실", "c": [3150, 9600, 5340, 10950], "skirting": false, "finish": {"floor": "FL-03 발코니 타일", "wall": "WL-03 발코니 도장", "ceiling": "CL-03 발코니 도장"}}, {"name": "발코니3", "c": [[5340, 9100], [8250, 9100], [8250, 10500], [6300, 10500], [6300, 10950], [5340, 10950]], "skirting": false, "finish": {"floor": "FL-03 발코니 타일", "wall": "WL-03 발코니 도장", "ceiling": "CL-03 발코니 도장"}}], "doors": [{"cx": 0, "from": 4750, "to": 5650, "room": "현관", "tag": "DR-04 현관문 900x2100"}, {"cx": 1100, "from": 4600, "to": 5770, "leaf": false}, {"cy": 4500, "from": 100, "to": 1010, "leaf": false}, {"cy": 5860, "from": 1650, "to": 2450, "room": "침실2", "tag": "DR-01 방문 900x2100"}, {"cy": 4680, "from": 4250, "to": 5050, "room": "안방", "tag": "DR-01 방문 900x2100"}, {"cx": 5340, "from": 4850, "to": 5550, "room": "욕실", "tag": "DR-02 욕실문 700x2000", "h": 2000}, {"cx": 5340, "from": 6400, "to": 7200, "room": "침실1", "tag": "DR-01 방문 900x2100"}, {"cy": 9600, "from": 4450, "to": 5150, "room": "다용도실", "tag": "DR-03 다용도문 700x2100"}, {"cy": 9100, "from": 6000, "to": 7500, "room": "발코니3", "tag": "DR-05 발코니 미닫이 1500x2100"}], "windows": [{"cy": 1200, "from": 4700, "to": 7300, "sill": 600, "h": 1500, "tag": "WN-02 방 창"}, {"cy": 9600, "from": 3500, "to": 4300, "sill": 1000, "h": 900, "tag": "WN-04 주방 창"}, {"cx": 8250, "from": 9200, "to": 10400, "sill": 900, "h": 1300, "tag": "WN-03 발코니 창"}, {"cy": 0, "from": 200, "to": 3950, "sill": 900, "h": 1300, "tag": "WN-06 확장 거실 창"}, {"cy": 0, "from": 4300, "to": 8050, "sill": 900, "h": 1300, "tag": "WN-03 발코니 창"}, {"cx": 0, "from": 8550, "to": 9850, "sill": 900, "h": 1300, "tag": "WN-06 확장 침실2 창"}]}};
+const QTY={"base": {"floor": 51.45, "floorM": 39, "floorRoll": "1개 + 9m (또는 2개)", "wall": 107.23, "ceilD": 25.29, "diaRoll": 10, "ceilP": 26.16, "skirt": 47.1}, "ext": {"floor": 61.47, "floorM": 46, "floorRoll": "2개", "wall": 126.17, "ceilD": 31.62, "diaRoll": 12, "ceilP": 29.85, "skirt": 57.05}};
+const WALLS=[
+ {id:'PR002-10',name:'퓨어화이트',img:'img/pr002-10.jpg'},
+ {id:'PR002-12',name:'크림 화이트',img:'img/pr002-12.jpg'},
+ {id:'PR002-01',name:'화이트',img:'img/pr002-01.jpg'},
+ {id:'PR002-13',name:'블랑 그레이',img:'img/pr002-13.jpg'},
+ {id:'PR002-02',name:'베이지',img:'img/pr002-02.jpg'}];
+const FLOORS=[
+ {id:'oak',name:'밝은 오크',base:[218,198,166],dark:[186,160,124]},
+ {id:'natural',name:'내추럴 우드',base:[178,140,102],dark:[140,104,70]},
+ {id:'gray',name:'그레이 오크',base:[186,180,170],dark:[150,143,132]}];
+if(location.hash.indexOf('detail')>=0)document.body.classList.add('showdetail');
+
+// ---------- textures ----------
+const TL=new THREE.TextureLoader();
+const texCache={};
+function wallTex(url){if(texCache[url])return texCache[url];const t=TL.load(url);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;texCache[url]=t;return t;}
+function woodCanvas(f){const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');
+ const pw=1024/6; let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ for(let i=0;i<6;i++){let y=-rnd()*1024;while(y<1024){const L=420+rnd()*500;const k=0.9+rnd()*0.2;
+  const col=f.base.map(v=>Math.min(255,Math.round(v*k)));g.fillStyle=`rgb(${col})`;g.fillRect(i*pw,y,pw,L);
+  for(let j=0;j<26;j++){const x=i*pw+rnd()*pw;g.strokeStyle=`rgba(${f.dark},${0.12+rnd()*0.2})`;g.lineWidth=0.6+rnd()*1.6;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+rnd()*8-4,y+L*0.3,x+rnd()*8-4,y+L*0.7,x+rnd()*6-3,y+L);g.stroke();}
+  g.fillStyle='rgba(70,50,30,.35)';g.fillRect(i*pw,y,pw,1.5);y+=L;}
+  g.fillStyle='rgba(70,50,30,.30)';g.fillRect(i*pw,0,1.5,1024);}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+function tileCanvas(col,line,n){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,256,256);g.strokeStyle=line;g.lineWidth=2;for(let i=0;i<=n;i++){const p=i*256/n;g.beginPath();g.moveTo(p,0);g.lineTo(p,256);g.moveTo(0,p);g.lineTo(256,p);g.stroke();}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+const floorTex={};FLOORS.forEach(f=>floorTex[f.id]=woodCanvas(f));
+const M={
+ wall:new THREE.MeshLambertMaterial({map:wallTex(WALLS[0].img),side:THREE.DoubleSide}),
+ ceilD:new THREE.MeshLambertMaterial({map:wallTex(WALLS[0].img),side:THREE.DoubleSide}),
+ ceilP:new THREE.MeshLambertMaterial({map:wallTex('img/h8190-01.jpg'),side:THREE.DoubleSide}),
+ floor:new THREE.MeshLambertMaterial({map:floorTex.oak,side:THREE.DoubleSide}),
+ tileF:new THREE.MeshLambertMaterial({map:tileCanvas('#cfccc6','#b3afa8',2),side:THREE.DoubleSide}),
+ tileW:new THREE.MeshLambertMaterial({map:tileCanvas('#eeece8','#d3d0ca',3),side:THREE.DoubleSide}),
+ entF:new THREE.MeshLambertMaterial({map:tileCanvas('#9d9890','#857f77',2),side:THREE.DoubleSide}),
+ paint:new THREE.MeshLambertMaterial({color:0xe9e6df,side:THREE.DoubleSide}),
+ core:new THREE.MeshLambertMaterial({color:0x8f8b84}),
+ skirt:new THREE.MeshLambertMaterial({color:0xf4f2ee}),
+ glass:new THREE.MeshLambertMaterial({color:0xbfd8e6,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}),
+ frame:new THREE.MeshLambertMaterial({color:0xf2f2f0}),
+ door:new THREE.MeshLambertMaterial({color:0xf3f1ec}),
+};
+const WREP=0.55,FREP=1.2; // m per texture tile
+
+// ---------- scene ----------
+const box=document.getElementById('viewer');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));box.appendChild(renderer.domElement);
+const lr=new THREE.CSS2DRenderer();lr.domElement.style.position='absolute';lr.domElement.style.top='0';lr.domElement.style.pointerEvents='none';box.appendChild(lr.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9e7e1);
+const cam=new THREE.PerspectiveCamera(45,1,0.05,200);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.dampingFactor=0.1;
+scene.add(new THREE.HemisphereLight(0xffffff,0xe6dfd3,0.55));scene.add(new THREE.AmbientLight(0xffffff,0.18));
+const sun=new THREE.DirectionalLight(0xffffff,0.32);sun.position.set(-4,10,-6);scene.add(sun);
+const sun2=new THREE.DirectionalLight(0xffffff,0.2);sun2.position.set(6,8,8);scene.add(sun2);
+let G=null,ceilGroup=null,labels=[],curType='base',ceilOn=false,roomCenters={};
+const S=v=>v/1000;
+
+function planeQuad(ax,a0,a1,fixed,y0,y1,mat,flipU){ // wall quad in plane x=fixed (ax='y') or z=fixed (ax='x')
+ const w=S(a1-a0),h=y1-y0;if(w<=0.001||h<=0.001)return null;
+ const g=new THREE.PlaneGeometry(w,h);const uv=g.attributes.uv;
+ for(let i=0;i<uv.count;i++){uv.setXY(i,(S(a0)+uv.getX(i)*w)/WREP,(y0+uv.getY(i)*h)/WREP);}
+ const m=new THREE.Mesh(g,mat);
+ if(ax==='x'){m.position.set(S((a0+a1)/2),(y0+y1)/2,S(fixed));}
+ else{m.rotation.y=Math.PI/2;m.position.set(S(fixed),(y0+y1)/2,S((a0+a1)/2));}
+ return m;}
+function boxAt(x0,x1,z0,z1,y0,y1,mat){const g=new THREE.BoxGeometry(Math.max(0.001,S(x1-x0)),y1-y0,Math.max(0.001,S(z1-z0)));const m=new THREE.Mesh(g,mat);m.position.set(S((x0+x1)/2),(y0+y1)/2,S((z0+z1)/2));return m;}
+function polyOf(r){const c=r.c;if(Array.isArray(c[0]))return c;return [[c[0],c[1]],[c[2],c[1]],[c[2],c[3]],[c[0],c[3]]];}
+function inset(P,d){let A=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];A+=a[0]*b[1]-b[0]*a[1];}const s=A>0?1:-1;
+ const N=P.map((a,i)=>{const b=P[(i+1)%P.length];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);return [-dy/L*s,dx/L*s];});
+ return P.map((v,i)=>{const n1=N[(i-1+P.length)%P.length],n2=N[i];return [v[0]+d*(n1[0]+n2[0]),v[1]+d*(n1[1]+n2[1])];});}
+function finishKind(r,part,D){const f=(r.finish&&r.finish[part])||D.finishes[part];return f||'';}
+function matFor(code,part){if(!code)return null;
+ if(/장판/.test(code))return M.floor;if(/현관 타일/.test(code))return M.entF;if(/욕실 바닥/.test(code))return M.tileF;if(/발코니 타일/.test(code))return M.tileF;
+ if(/욕실 벽/.test(code))return M.tileW;if(/도장|천장재/.test(code))return M.paint;if(/천장지/.test(code))return M.ceilP;if(/디아망/.test(code))return part==='ceiling'?M.ceilD:M.wall;return M.paint;}
+
+function build(type){
+ if(G){scene.remove(G);G.traverse(o=>{if(o.geometry)o.geometry.dispose();});labels.forEach(l=>l.parent&&l.parent.remove(l));}
+ labels=[];roomCenters={};G=new THREE.Group();ceilGroup=new THREE.Group();G.add(ceilGroup);scene.add(G);
+ const D=PLANS[type],H=S(D.height),WT=D.wall_t,hw=WT/2;
+ const ops=[];D.doors.forEach(o=>ops.push({ax:o.cx!==undefined?'y':'x',at:o.cx!==undefined?o.cx:o.cy,a:o.from,b:o.to,y0:0,y1:S(o.h||2100),door:true,leaf:o.leaf!==false&&!/발코니창|미닫이/.test(o.tag||''),tag:o.tag||''}));
+ D.windows.forEach(o=>ops.push({ax:o.cx!==undefined?'y':'x',at:o.cx!==undefined?o.cx:o.cy,a:o.from,b:o.to,y0:S(o.sill),y1:S(o.sill+o.h),door:false}));
+ // structural centerline walls (merged)
+ const lines={x:{},y:{}};
+ D.rooms.forEach(r=>{const P=polyOf(r);for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];
+  if(a[1]===b[1]){(lines.x[a[1]]=lines.x[a[1]]||[]).push([Math.min(a[0],b[0]),Math.max(a[0],b[0])]);}
+  else{(lines.y[a[0]]=lines.y[a[0]]||[]).push([Math.min(a[1],b[1]),Math.max(a[1],b[1])]);}}});
+ const merge=iv=>{iv.sort((p,q)=>p[0]-q[0]);const out=[];iv.forEach(v=>{if(out.length&&v[0]<=out[out.length-1][1]+1)out[out.length-1][1]=Math.max(out[out.length-1][1],v[1]);else out.push(v.slice());});return out;};
+ function pieces(ax,at,a,b,top){ // returns [a0,a1,y0,y1]
+  const os=ops.filter(o=>o.ax===ax&&Math.abs(o.at-at)<2&&o.b>a&&o.a<b).sort((p,q)=>p.a-q.a);
+  const out=[];let cur=a;os.forEach(o=>{const oa=Math.max(a,o.a),ob=Math.min(b,o.b);if(oa>cur)out.push([cur,oa,0,top]);if(o.y0>0)out.push([oa,ob,0,o.y0,'below']);if(o.y1<top)out.push([oa,ob,o.y1,top,'above']);cur=Math.max(cur,ob);});
+  if(cur<b)out.push([cur,b,0,top]);return out;}
+ ['x','y'].forEach(ax=>{Object.keys(lines[ax]).forEach(k=>{const at=+k;merge(lines[ax][k]).forEach(([a,b])=>{
+  pieces(ax,at,a-hw,b+hw,H).forEach(p=>{const m=ax==='x'?boxAt(p[0],p[1],at-hw+8,at+hw-8,p[2],p[3],M.core):boxAt(at-hw+8,at+hw-8,p[0],p[1],p[2],p[3],M.core);G.add(m);});});});});
+ // openings: glass + door leaves
+ ops.forEach(o=>{if(!o.door){const m=o.ax==='x'?boxAt(o.a,o.b,o.at-6,o.at+6,o.y0,o.y1,M.glass):boxAt(o.at-6,o.at+6,o.a,o.b,o.y0,o.y1,M.glass);G.add(m);
+   const fr=o.ax==='x'?boxAt(o.a,o.b,o.at-30,o.at+30,o.y0-0.03,o.y0,M.frame):boxAt(o.at-30,o.at+30,o.a,o.b,o.y0-0.03,o.y0,M.frame);G.add(fr);}
+  else if(/발코니창|미닫이/.test(o.tag)){const m=o.ax==='x'?boxAt(o.a,o.b,o.at-6,o.at+6,0.02,o.y1,M.glass):boxAt(o.at-6,o.at+6,o.a,o.b,0.02,o.y1,M.glass);G.add(m);}
+  else if(o.leaf){const w=S(o.b-o.a);const g=new THREE.BoxGeometry(w,o.y1-0.01,0.035);const m=new THREE.Mesh(g,M.door);
+   const piv=new THREE.Group();g.translate(w/2,0,0);m.position.y=(o.y1)/2;piv.add(m);
+   if(o.ax==='x'){piv.position.set(S(o.a),0,S(o.at));piv.rotation.y=-Math.PI/2*0.85;}else{piv.position.set(S(o.at),0,S(o.a));piv.rotation.y=Math.PI/2*0.15;}
+   G.add(piv);}});
+ // rooms: floor, wall finish, ceiling, skirting, labels
+ D.rooms.forEach(r=>{const P=polyOf(r),Q=inset(P,hw+2);const rh=S(r.height||D.height);
+  const fm=matFor(finishKind(r,'floor',D),'floor'),wm=matFor(finishKind(r,'wall',D),'wall'),cm=r.ceiling===false?null:matFor(finishKind(r,'ceiling',D),'ceiling');
+  const shp=new THREE.Shape(Q.map(v=>new THREE.Vector2(S(v[0]),S(v[1]))));
+  const fg=new THREE.ShapeGeometry(shp);const uv=fg.attributes.uv,pos=fg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,pos.getX(i)/FREP,pos.getY(i)/FREP);
+  const fl=new THREE.Mesh(fg,fm);fl.rotation.x=Math.PI/2;fl.position.y=0.002;G.add(fl);
+  if(cm){const cg=fg.clone();const cu=cg.attributes.uv;for(let i=0;i<cu.count;i++)cu.setXY(i,pos.getX(i)/WREP,pos.getY(i)/WREP);const ce=new THREE.Mesh(cg,cm);ce.rotation.x=Math.PI/2;ce.position.y=rh-0.002;ceilGroup.add(ce);}
+  const skirt=r.skirting!==false&&/장판/.test(finishKind(r,'floor',D));
+  for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],qa=Q[i],qb=Q[(i+1)%Q.length];
+   const ax=a[1]===b[1]?'x':'y';const at=ax==='x'?a[1]:a[0];const fixed=ax==='x'?qa[1]:qa[0];
+   const lo=ax==='x'?Math.min(qa[0],qb[0]):Math.min(qa[1],qb[1]),hi=ax==='x'?Math.max(qa[0],qb[0]):Math.max(qa[1],qb[1]);
+   pieces(ax,at,lo,hi,rh).forEach(p=>{const m=planeQuad(ax,p[0],p[1],fixed,p[2],p[3],wm);if(m)G.add(m);
+    if(skirt&&p[2]===0&&p[4]!=='x'){const inward=(ax==='x'?(Q[i][1]-P[i][1]):(Q[i][0]-P[i][0]))>0?1:-1;
+     const sk=ax==='x'?boxAt(p[0],p[1],fixed,fixed+inward*10,0,0.06,M.skirt):boxAt(fixed,fixed+inward*10,p[0],p[1],0,0.06,M.skirt);G.add(sk);}});}
+  let cx=0,cz=0,A=0;for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length];const k=a[0]*b[1]-b[0]*a[1];A+=k;cx+=(a[0]+b[0])*k;cz+=(a[1]+b[1])*k;}A/=2;cx/=6*A;cz/=6*A;
+  if(r.name==='거실·주방'){cx=2100;cz=type==='ext'?2400:3100;}
+  const area=Math.abs(A)/1e6;roomCenters[r.name]={x:S(cx),z:S(cz),h:rh,P:Q};
+  const el=document.createElement('div');el.className='lbl';el.innerHTML=r.name+'<small>'+area.toFixed(1)+'㎡ · '+(area/3.3058).toFixed(1)+'평</small>';
+  const lo=new THREE.CSS2DObject(el);lo.position.set(S(cx),0.25,S(cz));G.add(lo);labels.push(lo);});
+ ceilGroup.visible=ceilOn;
+ document.getElementById('segRoom').innerHTML=['거실·주방','안방','침실1','침실2'].map(n=>`<button data-r="${n}">${n.replace('·주방','')}</button>`).join('');
+ const q=QTY[type];document.getElementById('detailQty').innerHTML=`<table><tr><th>${type==='base'?'기존형':'확장형'} 물량 (모델 기준)</th><th>수량</th><th>자재 수량</th></tr>
+ <tr><td>장판 (거실·주방·방3)</td><td>${q.floor}㎡</td><td>폭 1.83m 재단 약 ${q.floorM}m → 30m 롤 ${q.floorRoll} (추정)</td></tr>
+ <tr><td>디아망 벽</td><td>${q.wall}㎡</td><td rowspan=2>${q.diaRoll}롤 (5평 롤, 로스 15%)</td></tr>
+ <tr><td>디아망 천장 (거실·주방·통로)</td><td>${q.ceilD}㎡</td></tr>
+ <tr><td>천장지 (방 3)</td><td>${q.ceilP}㎡</td><td>10평 롤 2롤</td></tr>
+ <tr><td>걸레받이</td><td>${q.skirt}m</td><td>규격 미정</td></tr></table>`;
+}
+
+// ---------- camera modes ----------
+let mode='home';
+function home(){mode='home';const D=PLANS[curType];const cx=S(4125),cz=S(5475);ctl.target.set(cx,0.6,cz);const kf=cam.aspect<1?1.9:1;cam.position.set(cx-6.5*kf,11.5*kf,cz+10.5*kf);ctl.minDistance=2;ctl.maxDistance=40;ctl.maxPolarAngle=Math.PI*0.48;setCeil(false);labels.forEach(l=>l.visible=true);cam.fov=45;cam.updateProjectionMatrix();}
+function topView(){home();mode='top';const cx=S(4125),cz=S(5475);ctl.target.set(cx,0,cz);cam.position.set(cx,cam.aspect<1?26:17,cz+0.01);}
+function enter(n){const c=roomCenters[n];if(!c)return;mode='room';setCeil(true);labels.forEach(l=>l.visible=false);
+ ctl.target.set(c.x,1.25,c.z);
+ // put camera near a corner looking at center
+ let best=null,bd=0;c.P.forEach(v=>{const d=Math.hypot(S(v[0])-c.x,S(v[1])-c.z);if(d>bd){bd=d;best=v;}});
+ const dx=S(best[0])-c.x,dz=S(best[1])-c.z,L=Math.hypot(dx,dz);const k=Math.min(0.8,(L-0.35)/L);
+ cam.position.set(c.x+dx*k,1.45,c.z+dz*k);ctl.minDistance=0.1;ctl.maxDistance=Math.max(1,L);ctl.maxPolarAngle=Math.PI*0.75;cam.fov=70;cam.updateProjectionMatrix();}
+function setCeil(v){ceilOn=v;if(ceilGroup)ceilGroup.visible=v;document.getElementById('bCeil').textContent=v?'천장 열기':'천장 닫기';}
+
+function resize(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',resize);
+(function loop(){requestAnimationFrame(loop);ctl.update();
+ if(mode==='room'){ // keep camera inside room height
+  cam.position.y=Math.min(Math.max(cam.position.y,0.3),2.15);}
+ renderer.render(scene,cam);lr.render(scene,cam);})();
+
+// ---------- UI ----------
+function setWall(i){const w=WALLS[i];const t=wallTex(w.img);M.wall.map=t;M.ceilD.map=t;M.wall.needsUpdate=M.ceilD.needsUpdate=true;
+ document.querySelectorAll('#swWall button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ document.getElementById('wallName').innerHTML='회벽 / '+w.name+'<span class="detail" style="display:inline;padding:0 4px;border:0;margin:0;background:none"> '+(document.body.classList.contains('showdetail')?w.id:'')+'</span>';
+ document.getElementById('imgWall').style.backgroundImage=`url(${w.img})`;}
+function setFloor(i){const f=FLOORS[i];M.floor.map=floorTex[f.id];M.floor.needsUpdate=true;
+ document.querySelectorAll('#swFloor button').forEach((b,j)=>b.classList.toggle('on',j===i));document.getElementById('floorName').textContent=f.name+' (예시)';
+ document.getElementById('imgFloor').style.backgroundImage=`url(${floorTex[f.id].image.toDataURL('image/jpeg',0.8)})`;}
+document.getElementById('swWall').innerHTML=WALLS.map(w=>`<button><i style="background-image:url(${w.img})"></i>${w.name}</button>`).join('');
+document.getElementById('swFloor').innerHTML=FLOORS.map(f=>`<button><i style="background-image:url(${floorTex[f.id].image.toDataURL('image/jpeg',0.7)})"></i>${f.name}</button>`).join('');
+document.querySelectorAll('#swWall button').forEach((b,i)=>b.onclick=()=>setWall(i));
+document.querySelectorAll('#swFloor button').forEach((b,i)=>b.onclick=()=>setFloor(i));
+document.querySelectorAll('#segType button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#segType button').forEach(x=>x.classList.toggle('on',x===b));curType=b.dataset.v;build(curType);bindRooms();home();});
+function bindRooms(){document.querySelectorAll('#segRoom button').forEach(b=>b.onclick=()=>{enter(b.dataset.r);box.scrollIntoView({behavior:'smooth',block:'center'});});}
+document.getElementById('bHome').onclick=home;document.getElementById('bTop').onclick=topView;document.getElementById('bCeil').onclick=()=>setCeil(!ceilOn);
+build('base');bindRooms();setWall(0);setFloor(0);resize();home();
+</script>
+</body></html>
